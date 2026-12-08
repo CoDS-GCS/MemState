@@ -72,3 +72,15 @@ _152 questions, 898 model-calls total (rounds = usage.llm_calls). tiktoken **o20
 - **This run:** NOT RECORDED (only per-question total latency_s in results.jsonl; per-round latencies were computed in-memory by install_usage_hook but not persisted)
 - **Retrieval-vs-answer split:** NOT AVAILABLE for this run (needs per-round latency)
 - **Future runs:** harness.py now persists results.jsonl[].llm_rounds[].latency_s (round_records(); timestamps before/after each model call in install_usage_hook), so future runs can split retrieval time (rounds 1..n-1 latency + DB time) from answer time (last round latency). Not backfilled.
+
+## Cost (billed, provider dashboards, all runs Dec 7–8)
+
+Covers smoke tests, connectivity checks, the full conv-0 run, and the judge:
+
+| provider | amount |
+|---|---|
+| OpenAI | $0.37 + $9.30 = **$9.67** |
+| OpenRouter | **$1.37** |
+| **Total** | **$11.04** |
+
+- **Judge ≈ $0.56** — *calculated: $9.30 after judge minus $8.74 before.*
