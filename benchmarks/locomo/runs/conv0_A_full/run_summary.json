@@ -1,0 +1,111 @@
+{
+  "run_id": "conv0_A_full",
+  "feeding_mode": "A",
+  "reference_date": "9:55 am on 22 October, 2023",
+  "questions_total": 152,
+  "questions_per_category": {
+    "1": 32,
+    "2": 37,
+    "3": 13,
+    "4": 70
+  },
+  "topics": 2,
+  "fields": {
+    "real_facts": 233,
+    "chatter": 65,
+    "fields_total": 298,
+    "field_history_entries": 601,
+    "relationships": 1,
+    "per_topic": [
+      {
+        "title": "Caroline",
+        "facts": 128,
+        "chatter": 29,
+        "fields": 157,
+        "history_entries": 299
+      },
+      {
+        "title": "Melanie",
+        "facts": 105,
+        "chatter": 36,
+        "fields": 141,
+        "history_entries": 302
+      }
+    ]
+  },
+  "ingest": {
+    "chunks": 214,
+    "tool_census": {
+      "memory_append_field": 601,
+      "memory_get_topic_schema": 388,
+      "memory_list_topics": 225,
+      "memory_get_field": 76,
+      "memory_create_topic": 6,
+      "memory_update_topic": 5,
+      "memory_delete_topic": 4,
+      "memory_topics_schema_page": 2,
+      "memory_get_topic": 2,
+      "memory_add_relationship": 1
+    },
+    "tokens": {
+      "llm_calls": 1487,
+      "prompt_tokens": 14103822,
+      "completion_tokens": 268277,
+      "total_tokens": 14372099,
+      "reasoning_tokens": 136750,
+      "upstream_cost_usd": 1.070735,
+      "providers": [
+        "AkashML",
+        "Amazon Bedrock",
+        "BaseTen",
+        "Crusoe",
+        "Together"
+      ]
+    },
+    "time": "0h41m41s",
+    "time_seconds": 2501.5,
+    "hit_tool_round_cap": 0,
+    "cost_usd_openrouter": 1.070735
+  },
+  "answer": {
+    "model": "gpt-5-2025-08-07",
+    "tool_census": {
+      "memory_get_field": 345,
+      "memory_get_topic_schema": 185,
+      "memory_list_topics": 152,
+      "memory_get_topic": 42,
+      "memory_get_field_history": 20,
+      "memory_graph_snapshot": 2
+    },
+    "tokens": {
+      "llm_calls": 898,
+      "prompt_tokens": 8933486,
+      "completion_tokens": 426232,
+      "total_tokens": 9359718,
+      "reasoning_tokens": 383872,
+      "upstream_cost_usd": null,
+      "providers": []
+    },
+    "time": "1h46m50s",
+    "time_seconds": 6410.4,
+    "hit_tool_round_cap": 0,
+    "cost_estimate_usd": {
+      "input_usd": 11.1669,
+      "output_usd": 4.2623,
+      "total_usd": 15.4292
+    }
+  },
+  "total_time": "2h28m31s",
+  "total_cost_usd_est": 16.4999,
+  "v1_query_probe_nonempty": 0,
+  "versions": {
+    "git_head": "598cfad2137ecda6a58f3a5c60035d69dd668cbf",
+    "git_branch": "benchmarks",
+    "git_remotes": "cods\tgit@github.com:CoDS-GCS/MemStateBench.git (fetch)\ncods\tgit@github.com:CoDS-GCS/MemStateBench.git (push)\nme\tgit@github.com:g-loubna/MemState.git (fetch)\nme\tgit@github.com:g-loubna/MemState.git (push)\nupstream\tgit@github.com:CoDS-GCS/MemState.git (fetch)\nupstream\tgit@github.com:CoDS-GCS/MemState.git (push)",
+    "upstream_fork_note": "repo uploaded as snapshot (commits are 'Add files via upload' / README edits); upstream remote = CoDS-GCS/MemState; exact fork-base commit not in local history",
+    "pyproject_version": "0.1.0",
+    "python": "3.13.3",
+    "kuzu": "0.11.3",
+    "fastembed": "0.9.1"
+  }
+}

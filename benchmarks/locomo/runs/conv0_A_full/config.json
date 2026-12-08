@@ -1,0 +1,61 @@
+{
+  "config_yaml": {
+    "data_path": "/shared_mnt/loubna/caura/experiments/harness/locomo/data/locomo10.json",
+    "conv_idx": 0,
+    "runs_dir": "benchmarks/locomo/runs",
+    "feeding_mode": "A",
+    "lines_per_chunk": 2,
+    "intent_turns": 8,
+    "ingest_max_tool_rounds": 32,
+    "answer_max_tool_rounds": 32,
+    "sessions": null,
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "evidence_sessions": null,
+    "max_questions": null,
+    "question_ids": null,
+    "topic_count_fail_at": 500,
+    "query_probe_top_k": 200,
+    "run_reasoner": false,
+    "ingest": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "openai/gpt-oss-120b",
+      "key_env": "GROQ_API_KEY"
+    },
+    "answer": {
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-5-2025-08-07",
+      "key_env": "OPENAI_API_KEY"
+    },
+    "pricing": {
+      "gpt-5-2025-08-07": {
+        "input": 1.25,
+        "output": 10.0
+      }
+    }
+  },
+  "versions": {
+    "git_head": "598cfad2137ecda6a58f3a5c60035d69dd668cbf",
+    "git_branch": "benchmarks",
+    "git_remotes": "cods\tgit@github.com:CoDS-GCS/MemStateBench.git (fetch)\ncods\tgit@github.com:CoDS-GCS/MemStateBench.git (push)\nme\tgit@github.com:g-loubna/MemState.git (fetch)\nme\tgit@github.com:g-loubna/MemState.git (push)\nupstream\tgit@github.com:CoDS-GCS/MemState.git (fetch)\nupstream\tgit@github.com:CoDS-GCS/MemState.git (push)",
+    "upstream_fork_note": "repo uploaded as snapshot (commits are 'Add files via upload' / README edits); upstream remote = CoDS-GCS/MemState; exact fork-base commit not in local history",
+    "pyproject_version": "0.1.0",
+    "python": "3.13.3",
+    "kuzu": "0.11.3",
+    "fastembed": "0.9.1"
+  },
+  "differences_from_mem0_run": {
+    "extraction_model": "openai/gpt-oss-120b via https://openrouter.ai/api/v1 (mem0: gpt-4o-mini via OpenAI inside Mem0 server)",
+    "answer_model": "gpt-5-2025-08-07 via https://api.openai.com/v1 (mem0 also gpt-5)",
+    "embedder": "fastembed sentence-transformers/all-MiniLM-L6-v2 (384-d); NOTE: chat-ingested topics store no embedding, so /v1/query semantic is inert (mem0: text-embedding-3-small 1536-d in Qdrant)",
+    "roles": "every transcript line lives INSIDE one user message as 'Speaker: text'; no assistant role per speaker (mem0: Caroline=user, Melanie=assistant, one msg/turn)",
+    "date_handling": "session date is TEXT inside the user message header '[Session n, date: ...]'; field valid_from timestamps are ingest wall-clock, not session date (mem0: epoch timestamp arg, dropped in baseline Run A)",
+    "retrieval": "agent-chosen graph navigation via read tools (list/get_topic/get_field); no top_k=200 semantic search (mem0: hybrid semantic+BM25, top_k=200)",
+    "reasoner": "run_reasoner=False",
+    "judge": "NONE in this task (mem0: gpt-5 judge, partial-credit rubric)"
+  }
+}

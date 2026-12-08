@@ -1,0 +1,375 @@
+
+===== stage: ingest (run conv0_A_full) =====
+[ingest] mode=A sessions=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] chunks=214
+  chunk 1/214 s1 tools=5 tok=35502 6.969s cap=False
+  chunk 2/214 s1 tools=5 tok=37569 9.329s cap=False
+  chunk 3/214 s1 tools=8 tok=59452 12.763s cap=False
+  chunk 4/214 s1 tools=3 tok=23859 7.176s cap=False
+  chunk 5/214 s1 tools=5 tok=37268 9.787s cap=False
+  chunk 6/214 s1 tools=6 tok=45962 9.721s cap=False
+  chunk 7/214 s1 tools=5 tok=38076 6.928s cap=False
+  chunk 8/214 s1 tools=5 tok=38138 10.425s cap=False
+  chunk 9/214 s1 tools=5 tok=39631 9.649s cap=False
+  chunk 10/214 s2 tools=6 tok=46417 12.518s cap=False
+  chunk 11/214 s2 tools=5 tok=40009 10.166s cap=False
+  chunk 12/214 s2 tools=6 tok=47363 8.491s cap=False
+  chunk 13/214 s2 tools=3 tok=23716 6.41s cap=False
+  chunk 14/214 s2 tools=5 tok=41644 9.76s cap=False
+  chunk 15/214 s2 tools=5 tok=43069 8.028s cap=False
+  chunk 16/214 s2 tools=3 tok=23790 6.098s cap=False
+  chunk 17/214 s2 tools=5 tok=42372 8.277s cap=False
+  chunk 18/214 s2 tools=3 tok=24286 8.406s cap=False
+  chunk 19/214 s3 tools=8 tok=65911 15.279s cap=False
+  chunk 20/214 s3 tools=6 tok=47183 9.391s cap=False
+  chunk 21/214 s3 tools=5 tok=41853 8.205s cap=False
+  chunk 22/214 s3 tools=5 tok=41781 7.214s cap=False
+  chunk 23/214 s3 tools=7 tok=57397 13.666s cap=False
+  chunk 24/214 s3 tools=6 tok=49280 8.815s cap=False
+  chunk 25/214 s3 tools=11 tok=94348 19.204s cap=False
+  chunk 26/214 s3 tools=4 tok=34319 7.339s cap=False
+  chunk 27/214 s3 tools=6 tok=54775 10.139s cap=False
+  chunk 28/214 s3 tools=5 tok=43638 6.992s cap=False
+  chunk 29/214 s3 tools=5 tok=41786 7.043s cap=False
+  chunk 30/214 s3 tools=3 tok=26356 4.797s cap=False
+  chunk 31/214 s4 tools=6 tok=55969 10.066s cap=False
+  chunk 32/214 s4 tools=5 tok=43083 9.232s cap=False
+  chunk 33/214 s4 tools=5 tok=42928 8.426s cap=False
+  chunk 34/214 s4 tools=6 tok=50794 17.0s cap=False
+  chunk 35/214 s4 tools=6 tok=52157 14.664s cap=False
+  chunk 36/214 s4 tools=7 tok=58425 21.159s cap=False
+  chunk 37/214 s4 tools=6 tok=54075 12.576s cap=False
+  chunk 38/214 s4 tools=4 tok=38319 9.546s cap=False
+  chunk 39/214 s4 tools=6 tok=58771 9.155s cap=False
+  chunk 40/214 s5 tools=8 tok=70363 14.029s cap=False
+  chunk 41/214 s5 tools=9 tok=81323 21.259s cap=False
+  chunk 42/214 s5 tools=6 tok=59007 10.127s cap=False
+  chunk 43/214 s5 tools=5 tok=43213 8.059s cap=False
+  chunk 44/214 s5 tools=5 tok=50015 9.699s cap=False
+  chunk 45/214 s5 tools=6 tok=53606 14.783s cap=False
+  chunk 46/214 s5 tools=5 tok=48541 10.216s cap=False
+  chunk 47/214 s5 tools=6 tok=50859 11.9s cap=False
+  chunk 48/214 s6 tools=6 tok=60125 15.249s cap=False
+  chunk 49/214 s6 tools=9 tok=80299 19.987s cap=False
+  chunk 50/214 s6 tools=5 tok=44329 9.877s cap=False
+  chunk 51/214 s6 tools=5 tok=45581 13.272s cap=False
+  chunk 52/214 s6 tools=8 tok=73606 15.682s cap=False
+  chunk 53/214 s6 tools=8 tok=76534 15.584s cap=False
+  chunk 54/214 s6 tools=6 tok=64631 9.487s cap=False
+  chunk 55/214 s6 tools=5 tok=52985 10.572s cap=False
+  chunk 56/214 s7 tools=6 tok=55169 14.239s cap=False
+  chunk 57/214 s7 tools=5 tok=53437 11.87s cap=False
+  chunk 58/214 s7 tools=9 tok=84570 11.354s cap=False
+  chunk 59/214 s7 tools=11 tok=105442 37.089s cap=False
+  chunk 60/214 s7 tools=7 tok=66885 10.064s cap=False
+  chunk 61/214 s7 tools=8 tok=75562 10.672s cap=False
+  chunk 62/214 s7 tools=5 tok=46842 6.498s cap=False
+  chunk 63/214 s7 tools=7 tok=62143 11.352s cap=False
+  chunk 64/214 s7 tools=7 tok=66030 9.853s cap=False
+  chunk 65/214 s7 tools=9 tok=86613 17.567s cap=False
+  chunk 66/214 s7 tools=5 tok=47284 8.127s cap=False
+  chunk 67/214 s7 tools=5 tok=55583 7.744s cap=False
+  chunk 68/214 s7 tools=5 tok=55362 8.188s cap=False
+  chunk 69/214 s7 tools=3 tok=27015 5.919s cap=False
+  chunk 70/214 s8 tools=6 tok=57261 15.425s cap=False
+  chunk 71/214 s8 tools=6 tok=57355 16.169s cap=False
+  chunk 72/214 s8 tools=5 tok=56247 7.296s cap=False
+  chunk 73/214 s8 tools=6 tok=68749 8.82s cap=False
+  chunk 74/214 s8 tools=7 tok=67764 21.985s cap=False
+  chunk 75/214 s8 tools=6 tok=57816 11.458s cap=False
+  chunk 76/214 s8 tools=6 tok=58351 11.899s cap=False
+  chunk 77/214 s8 tools=5 tok=58130 6.597s cap=False
+  chunk 78/214 s8 tools=5 tok=49223 6.949s cap=False
+  chunk 79/214 s8 tools=7 tok=70643 17.14s cap=False
+  chunk 80/214 s8 tools=6 tok=67338 8.61s cap=False
+  chunk 81/214 s8 tools=7 tok=72573 12.574s cap=False
+  chunk 82/214 s8 tools=7 tok=71751 8.968s cap=False
+  chunk 83/214 s8 tools=8 tok=82899 13.526s cap=False
+  chunk 84/214 s8 tools=5 tok=46350 7.397s cap=False
+  chunk 85/214 s8 tools=12 tok=127287 29.316s cap=False
+  chunk 86/214 s8 tools=5 tok=49231 13.037s cap=False
+  chunk 87/214 s8 tools=5 tok=58061 7.399s cap=False
+  chunk 88/214 s8 tools=5 tok=54681 5.588s cap=False
+  chunk 89/214 s8 tools=3 tok=31191 6.39s cap=False
+  chunk 90/214 s9 tools=6 tok=61221 7.846s cap=False
+  chunk 91/214 s9 tools=5 tok=61883 7.98s cap=False
+  chunk 92/214 s9 tools=6 tok=70898 13.16s cap=False
+  chunk 93/214 s9 tools=6 tok=61826 9.399s cap=False
+  chunk 94/214 s9 tools=3 tok=24191 5.623s cap=False
+  chunk 95/214 s9 tools=5 tok=46688 23.854s cap=False
+  chunk 96/214 s9 tools=12 tok=132068 16.649s cap=False
+  chunk 97/214 s9 tools=9 tok=97137 14.104s cap=False
+  chunk 98/214 s9 tools=4 tok=40985 10.357s cap=False
+  chunk 99/214 s10 tools=7 tok=74008 10.472s cap=False
+  chunk 100/214 s10 tools=7 tok=73510 10.793s cap=False
+  chunk 101/214 s10 tools=6 tok=76586 9.044s cap=False
+  chunk 102/214 s10 tools=3 tok=24137 4.356s cap=False
+  chunk 103/214 s10 tools=8 tok=85536 13.554s cap=False
+  chunk 104/214 s10 tools=6 tok=62726 11.92s cap=False
+  chunk 105/214 s10 tools=4 tok=36608 9.551s cap=False
+  chunk 106/214 s10 tools=6 tok=62083 12.159s cap=False
+  chunk 107/214 s10 tools=6 tok=63797 14.403s cap=False
+  chunk 108/214 s10 tools=5 tok=52317 7.765s cap=False
+  chunk 109/214 s10 tools=7 tok=75791 12.0s cap=False
+  chunk 110/214 s10 tools=5 tok=51913 13.646s cap=False
+  chunk 111/214 s11 tools=7 tok=92910 10.475s cap=False
+  chunk 112/214 s11 tools=5 tok=64547 8.819s cap=False
+  chunk 113/214 s11 tools=8 tok=91015 18.753s cap=False
+  chunk 114/214 s11 tools=7 tok=74763 13.22s cap=False
+  chunk 115/214 s11 tools=7 tok=76739 19.45s cap=False
+  chunk 116/214 s11 tools=9 tok=100964 16.406s cap=False
+  chunk 117/214 s11 tools=5 tok=65613 8.043s cap=False
+  chunk 118/214 s11 tools=5 tok=53164 8.695s cap=False
+  chunk 119/214 s11 tools=4 tok=34823 5.272s cap=False
+  chunk 120/214 s12 tools=10 tok=145375 28.826s cap=False
+  chunk 121/214 s12 tools=6 tok=66791 15.144s cap=False
+  chunk 122/214 s12 tools=8 tok=112696 18.34s cap=False
+  chunk 123/214 s12 tools=5 tok=67772 9.978s cap=False
+  chunk 124/214 s12 tools=3 tok=24418 4.377s cap=False
+  chunk 125/214 s12 tools=5 tok=67765 8.173s cap=False
+  chunk 126/214 s12 tools=5 tok=53972 7.775s cap=False
+  chunk 127/214 s12 tools=7 tok=78202 10.328s cap=False
+  chunk 128/214 s12 tools=3 tok=24502 4.322s cap=False
+  chunk 129/214 s12 tools=5 tok=53827 6.218s cap=False
+  chunk 130/214 s12 tools=3 tok=29274 5.475s cap=False
+  chunk 131/214 s13 tools=5 tok=73074 9.548s cap=False
+  chunk 132/214 s13 tools=3 tok=24299 5.938s cap=False
+  chunk 133/214 s13 tools=10 tok=121636 18.976s cap=False
+  chunk 134/214 s13 tools=7 tok=98504 11.832s cap=False
+  chunk 135/214 s13 tools=7 tok=99146 11.546s cap=False
+  chunk 136/214 s13 tools=7 tok=78833 17.535s cap=False
+  chunk 137/214 s13 tools=6 tok=85785 11.757s cap=False
+  chunk 138/214 s13 tools=5 tok=69418 6.884s cap=False
+  chunk 139/214 s13 tools=5 tok=55178 7.866s cap=False
+  chunk 140/214 s14 tools=10 tok=116625 12.036s cap=False
+  chunk 141/214 s14 tools=5 tok=55343 5.887s cap=False
+  chunk 142/214 s14 tools=6 tok=68771 8.83s cap=False
+  chunk 143/214 s14 tools=5 tok=69993 10.472s cap=False
+  chunk 144/214 s14 tools=6 tok=64316 10.826s cap=False
+  chunk 145/214 s14 tools=5 tok=39349 11.639s cap=False
+  chunk 146/214 s14 tools=6 tok=69384 10.104s cap=False
+  chunk 147/214 s14 tools=7 tok=83004 12.082s cap=False
+  chunk 148/214 s14 tools=7 tok=104675 18.272s cap=False
+  chunk 149/214 s14 tools=7 tok=83062 12.229s cap=False
+  chunk 150/214 s14 tools=9 tok=96414 12.161s cap=False
+  chunk 151/214 s14 tools=3 tok=24620 6.405s cap=False
+  chunk 152/214 s14 tools=6 tok=63148 7.267s cap=False
+  chunk 153/214 s14 tools=6 tok=69970 8.346s cap=False
+  chunk 154/214 s14 tools=6 tok=88267 7.144s cap=False
+  chunk 155/214 s14 tools=6 tok=70382 8.857s cap=False
+  chunk 156/214 s14 tools=6 tok=63210 7.811s cap=False
+  chunk 157/214 s14 tools=6 tok=64860 8.576s cap=False
+  chunk 158/214 s15 tools=5 tok=45500 7.762s cap=False
+  chunk 159/214 s15 tools=5 tok=74405 7.608s cap=False
+  chunk 160/214 s15 tools=5 tok=74379 9.512s cap=False
+  chunk 161/214 s15 tools=5 tok=57680 7.664s cap=False
+  chunk 162/214 s15 tools=5 tok=57299 8.961s cap=False
+  chunk 163/214 s15 tools=6 tok=91169 8.459s cap=False
+  chunk 164/214 s15 tools=7 tok=83118 14.367s cap=False
+  chunk 165/214 s15 tools=5 tok=58441 7.36s cap=False
+  chunk 166/214 s15 tools=6 tok=69590 10.07s cap=False
+  chunk 167/214 s15 tools=6 tok=71216 9.133s cap=False
+  chunk 168/214 s15 tools=6 tok=94135 9.552s cap=False
+  chunk 169/214 s15 tools=6 tok=72940 9.817s cap=False
+  chunk 170/214 s15 tools=6 tok=93307 8.273s cap=False
+  chunk 171/214 s15 tools=3 tok=29844 5.249s cap=False
+  chunk 172/214 s16 tools=15 tok=198288 16.75s cap=False
+  chunk 173/214 s16 tools=7 tok=114306 10.13s cap=False
+  chunk 174/214 s16 tools=6 tok=95829 9.038s cap=False
+  chunk 175/214 s16 tools=9 tok=116371 12.201s cap=False
+  chunk 176/214 s16 tools=8 tok=136551 13.179s cap=False
+  chunk 177/214 s16 tools=7 tok=118657 11.241s cap=False
+  chunk 178/214 s16 tools=3 tok=24445 4.124s cap=False
+  chunk 179/214 s16 tools=6 tok=76341 8.852s cap=False
+  chunk 180/214 s16 tools=4 tok=50081 7.15s cap=False
+  chunk 181/214 s16 tools=5 tok=80434 6.108s cap=False
+  chunk 182/214 s17 tools=6 tok=69472 8.675s cap=False
+  chunk 183/214 s17 tools=3 tok=24648 6.203s cap=False
+  chunk 184/214 s17 tools=5 tok=62573 8.431s cap=False
+  chunk 185/214 s17 tools=16 tok=194733 36.407s cap=False
+  chunk 186/214 s17 tools=10 tok=135546 16.37s cap=False
+  chunk 187/214 s17 tools=20 tok=227534 29.724s cap=False
+  chunk 188/214 s17 tools=7 tok=83244 9.549s cap=False
+  chunk 189/214 s17 tools=5 tok=64389 6.712s cap=False
+  chunk 190/214 s17 tools=9 tok=126121 16.466s cap=False
+  chunk 191/214 s17 tools=5 tok=87353 10.949s cap=False
+  chunk 192/214 s17 tools=6 tok=79332 10.504s cap=False
+  chunk 193/214 s17 tools=3 tok=24044 5.08s cap=False
+  chunk 194/214 s17 tools=4 tok=53607 7.096s cap=False
+  chunk 195/214 s18 tools=5 tok=86148 12.27s cap=False
+  chunk 196/214 s18 tools=7 tok=84593 14.339s cap=False
+[retry] ingest chunk 196 attempt 1/6 after HTTPException: 502: Groq: This endpoint's maximum context length is 131072 tokens. However, you requested about 149562 tokens (145774 of text input, 3788 o; sleeping 3.7s
+  chunk 197/214 s18 tools=18 tok=141058 29.117s cap=False
+  chunk 198/214 s18 tools=6 tok=93639 8.247s cap=False
+  chunk 199/214 s18 tools=5 tok=88983 15.806s cap=False
+  chunk 200/214 s18 tools=16 tok=58515 26.802s cap=False
+  chunk 201/214 s18 tools=5 tok=89624 13.666s cap=False
+  chunk 202/214 s18 tools=6 tok=83441 15.314s cap=False
+  chunk 203/214 s18 tools=5 tok=67566 8.136s cap=False
+  chunk 204/214 s18 tools=3 tok=38163 7.323s cap=False
+  chunk 205/214 s18 tools=5 tok=67417 23.486s cap=False
+  chunk 206/214 s18 tools=3 tok=24238 8.122s cap=False
+  chunk 207/214 s19 tools=9 tok=180915 33.081s cap=False
+  chunk 208/214 s19 tools=6 tok=78817 14.869s cap=False
+  chunk 209/214 s19 tools=3 tok=24500 12.812s cap=False
+  chunk 210/214 s19 tools=5 tok=68280 15.778s cap=False
+  chunk 211/214 s19 tools=7 tok=86119 15.297s cap=False
+  chunk 212/214 s19 tools=6 tok=83963 12.565s cap=False
+  chunk 213/214 s19 tools=5 tok=90491 17.755s cap=False
+  chunk 214/214 s19 tools=4 tok=55274 46.744s cap=False
+[ingest] done: topics=2 fields=298 ok=True
+
+===== stage: answer (run conv0_A_full) =====
+[answer] questions=152 model=gpt-5-2025-08-07 (resume: 0 already done)
+  q1/152 cat2 tools=3 tok=24178 52.125s
+  q2/152 cat2 tools=4 tok=71211 83.866s
+  q3/152 cat3 tools=2 tok=18802 36.171s
+  q4/152 cat1 tools=3 tok=24151 42.2s
+  q5/152 cat1 tools=3 tok=65537 27.296s
+  q6/152 cat2 tools=4 tok=71364 36.032s
+  q7/152 cat2 tools=6 tok=160376 85.571s
+  q8/152 cat1 tools=3 tok=65795 30.863s
+  q9/152 cat2 tools=3 tok=23331 24.786s
+  q10/152 cat2 tools=3 tok=68494 67.467s
+  q11/152 cat2 tools=3 tok=23410 21.48s
+  q12/152 cat1 tools=3 tok=33182 39.713s
+  q13/152 cat2 tools=3 tok=65883 28.019s
+  q14/152 cat1 tools=4 tok=33705 42.386s
+  q15/152 cat3 tools=6 tok=54000 55.936s
+  q16/152 cat1 tools=3 tok=30869 32.588s
+  q17/152 cat2 tools=7 tok=58903 58.476s
+  q18/152 cat2 tools=4 tok=33145 39.102s
+  q19/152 cat1 tools=7 tok=59328 61.399s
+  q20/152 cat1 tools=5 tok=38881 33.368s
+  q21/152 cat2 tools=7 tok=107019 71.986s
+  q22/152 cat2 tools=4 tok=32966 41.883s
+  q23/152 cat3 tools=3 tok=23964 28.42s
+  q24/152 cat1 tools=6 tok=53039 57.785s
+  q25/152 cat1 tools=7 tok=59116 70.684s
+  q26/152 cat2 tools=3 tok=23223 17.816s
+  q27/152 cat2 tools=9 tok=252209 79.524s
+  q28/152 cat3 tools=8 tok=74869 85.568s
+  q29/152 cat2 tools=3 tok=23422 25.889s
+  q30/152 cat2 tools=4 tok=38660 34.902s
+  q31/152 cat3 tools=3 tok=63377 34.207s
+  q32/152 cat2 tools=6 tok=181423 82.464s
+  q33/152 cat1 tools=5 tok=46391 70.456s
+  q34/152 cat2 tools=5 tok=87110 74.353s
+  q35/152 cat1 tools=7 tok=64098 83.057s
+  q36/152 cat2 tools=11 tok=142889 94.719s
+  q37/152 cat2 tools=3 tok=24302 25.127s
+  q38/152 cat1 tools=3 tok=21994 19.974s
+  q39/152 cat1 tools=2 tok=18767 31.246s
+  q40/152 cat1 tools=14 tok=128319 102.009s
+  q41/152 cat1 tools=9 tok=120521 86.729s
+  q42/152 cat2 tools=3 tok=23642 24.231s
+  q43/152 cat3 tools=6 tok=48362 40.001s
+  q44/152 cat1 tools=9 tok=82007 80.229s
+  q45/152 cat2 tools=4 tok=118871 23.526s
+  q46/152 cat2 tools=5 tok=44603 46.576s
+  q47/152 cat3 tools=3 tok=29485 33.733s
+  q48/152 cat1 tools=5 tok=83289 28.434s
+  q49/152 cat1 tools=8 tok=68492 48.083s
+  q50/152 cat2 tools=5 tok=55270 50.463s
+  q51/152 cat3 tools=2 tok=15981 33.949s
+  q52/152 cat1 tools=11 tok=101643 124.438s
+  q53/152 cat1 tools=6 tok=51516 65.275s
+  q54/152 cat2 tools=5 tok=42248 36.249s
+  q55/152 cat2 tools=7 tok=149629 58.654s
+  q56/152 cat1 tools=13 tok=173956 117.268s
+  q57/152 cat1 tools=4 tok=51751 48.863s
+  q58/152 cat2 tools=9 tok=82126 78.338s
+  q59/152 cat2 tools=4 tok=117324 56.044s
+  q60/152 cat3 tools=3 tok=66095 33.4s
+  q61/152 cat1 tools=4 tok=30935 28.41s
+  q62/152 cat1 tools=6 tok=89475 45.842s
+  q63/152 cat2 tools=3 tok=22388 21.076s
+  q64/152 cat2 tools=6 tok=51794 45.066s
+  q65/152 cat3 tools=3 tok=22137 16.69s
+  q66/152 cat1 tools=11 tok=108188 104.852s
+  q67/152 cat1 tools=4 tok=116036 35.127s
+  q68/152 cat2 tools=3 tok=24026 24.191s
+  q69/152 cat2 tools=5 tok=41969 68.882s
+  q70/152 cat3 tools=6 tok=61950 54.951s
+  q71/152 cat1 tools=1 tok=7557 16.541s
+  q72/152 cat1 tools=7 tok=115994 52.465s
+  q73/152 cat2 tools=11 tok=219694 117.054s
+  q74/152 cat2 tools=8 tok=108441 65.562s
+  q75/152 cat2 tools=6 tok=49521 55.528s
+  q76/152 cat1 tools=2 tok=14294 15.709s
+  q77/152 cat1 tools=2 tok=17303 16.151s
+  q78/152 cat3 tools=2 tok=17583 23.044s
+  q79/152 cat1 tools=4 tok=30469 35.371s
+  q80/152 cat2 tools=2 tok=18514 21.065s
+  q81/152 cat2 tools=2 tok=17227 13.794s
+  q82/152 cat3 tools=3 tok=32661 29.198s
+  q83/152 cat4 tools=4 tok=55799 27.209s
+  q84/152 cat4 tools=3 tok=62762 26.082s
+  q85/152 cat4 tools=5 tok=40142 41.205s
+  q86/152 cat4 tools=5 tok=83614 42.167s
+  q87/152 cat4 tools=3 tok=23716 26.982s
+  q88/152 cat4 tools=3 tok=23672 24.684s
+  q89/152 cat4 tools=7 tok=60659 61.966s
+  q90/152 cat4 tools=6 tok=59248 61.728s
+  q91/152 cat4 tools=4 tok=31058 35.672s
+  q92/152 cat4 tools=3 tok=22882 17.345s
+  q93/152 cat4 tools=3 tok=64942 21.619s
+  q94/152 cat4 tools=3 tok=22848 16.1s
+  q95/152 cat4 tools=12 tok=240076 100.231s
+  q96/152 cat4 tools=6 tok=50019 62.328s
+  q97/152 cat4 tools=7 tok=63659 65.739s
+  q98/152 cat4 tools=3 tok=22719 12.142s
+  q99/152 cat4 tools=1 tok=6893 14.872s
+  q100/152 cat4 tools=2 tok=18299 13.615s
+  q101/152 cat4 tools=3 tok=31647 18.288s
+  q102/152 cat4 tools=10 tok=123776 85.524s
+  q103/152 cat4 tools=3 tok=23555 23.07s
+  q104/152 cat4 tools=3 tok=21936 19.396s
+  q105/152 cat4 tools=5 tok=94958 37.123s
+  q106/152 cat4 tools=4 tok=33146 46.652s
+  q107/152 cat4 tools=4 tok=30296 20.737s
+  q108/152 cat4 tools=3 tok=22250 17.98s
+  q109/152 cat4 tools=3 tok=22109 15.489s
+  q110/152 cat4 tools=7 tok=58935 56.054s
+  q111/152 cat4 tools=8 tok=154421 58.03s
+  q112/152 cat4 tools=3 tok=68597 24.881s
+  q113/152 cat4 tools=12 tok=118413 87.653s
+  q114/152 cat4 tools=5 tok=130205 47.793s
+  q115/152 cat4 tools=3 tok=23216 20.683s
+  q116/152 cat4 tools=3 tok=21589 12.786s
+  q117/152 cat4 tools=3 tok=23618 24.342s
+  q118/152 cat4 tools=3 tok=21910 16.21s
+  q119/152 cat4 tools=5 tok=79780 31.032s
+  q120/152 cat4 tools=3 tok=62325 20.992s
+  q121/152 cat4 tools=3 tok=21659 13.452s
+  q122/152 cat4 tools=6 tok=89119 44.985s
+  q123/152 cat4 tools=8 tok=108309 59.496s
+  q124/152 cat4 tools=3 tok=23880 26.839s
+  q125/152 cat4 tools=5 tok=41148 51.571s
+  q126/152 cat4 tools=4 tok=188733 39.123s
+  q127/152 cat4 tools=4 tok=31897 20.938s
+  q128/152 cat4 tools=4 tok=32048 19.505s
+  q129/152 cat4 tools=3 tok=23330 18.037s
+  q130/152 cat4 tools=4 tok=31769 20.936s
+  q131/152 cat4 tools=3 tok=23039 27.155s
+  q132/152 cat4 tools=3 tok=21900 17.008s
+  q133/152 cat4 tools=3 tok=22437 22.896s
+  q134/152 cat4 tools=7 tok=279269 75.513s
+  q135/152 cat4 tools=3 tok=23824 15.963s
+  q136/152 cat4 tools=4 tok=31430 26.986s
+  q137/152 cat4 tools=3 tok=29405 12.589s
+  q138/152 cat4 tools=10 tok=106963 57.074s
+  q139/152 cat4 tools=8 tok=81526 43.649s
+  q140/152 cat4 tools=4 tok=31795 14.119s
+  q141/152 cat4 tools=3 tok=37614 18.455s
+  q142/152 cat4 tools=7 tok=62889 49.825s
+  q143/152 cat4 tools=6 tok=192521 31.084s
+  q144/152 cat4 tools=4 tok=30258 17.736s
+  q145/152 cat4 tools=6 tok=50312 41.643s
+  q146/152 cat4 tools=5 tok=38665 18.841s
+  q147/152 cat4 tools=2 tok=17050 9.949s
+  q148/152 cat4 tools=5 tok=39035 21.098s
+  q149/152 cat4 tools=12 tok=108893 66.572s
+  q150/152 cat4 tools=5 tok=39942 24.728s
+  q151/152 cat4 tools=3 tok=22493 15.633s
+  q152/152 cat4 tools=9 tok=120208 58.679s
+[answer] done: 152 questions tok=9359718 per_cat={1: 32, 2: 37, 3: 13, 4: 70}

@@ -1,0 +1,35 @@
+{
+  "stage": "answer",
+  "model": "gpt-5-2025-08-07",
+  "n_questions": 152,
+  "questions_per_category": {
+    "1": 32,
+    "2": 37,
+    "3": 13,
+    "4": 70
+  },
+  "reference_date": "9:55 am on 22 October, 2023",
+  "answer_tool_census": {
+    "memory_get_field": 345,
+    "memory_get_topic_schema": 185,
+    "memory_list_topics": 152,
+    "memory_get_topic": 42,
+    "memory_get_field_history": 20,
+    "memory_graph_snapshot": 2
+  },
+  "usage_totals": {
+    "llm_calls": 898,
+    "prompt_tokens": 8933486,
+    "completion_tokens": 426232,
+    "total_tokens": 9359718,
+    "reasoning_tokens": 383872,
+    "upstream_cost_usd": null,
+    "providers": []
+  },
+  "cost_estimate_usd": {
+    "input_usd": 11.1669,
+    "output_usd": 4.2623,
+    "total_usd": 15.4292
+  },
+  "evidence_map_dia_ids_not_unique": {}
+}
