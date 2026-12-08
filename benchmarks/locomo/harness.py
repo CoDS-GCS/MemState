@@ -10,12 +10,14 @@ memstate imports are lazy (inside functions).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -56,9 +58,93 @@ def load_config(path: str) -> dict[str, Any]:
 
 _USAGE: list[dict[str, Any]] = []
 
+# ---- raw per-model-call trace (full request/response). Off unless set_raw_trace() is called.
+_RAW_TRACE_PATH: Path | None = None
+_FIXED_BLOBS_PATH: Path | None = None
+_FIXED_BLOBS: dict[str, Any] = {}
+_RAW_CTX: dict[str, Any] = {}
+_RAW_ROUND = 0
+
+# System prompt + tool schemas repeat on every round; store them once per run by hash and
+# reference them from each request so the trace stays small.
+_FIXED_PARAM_KEYS = ("model", "temperature", "tool_choice", "parallel_tool_calls",
+                     "max_tokens", "max_completion_tokens", "response_format")
+
+
+def set_raw_trace(run_dir: Path, stage: str) -> None:
+    """Enable raw-call logging for this stage into run_dir/raw_calls_<stage>.jsonl."""
+    global _RAW_TRACE_PATH, _FIXED_BLOBS_PATH, _FIXED_BLOBS
+    _RAW_TRACE_PATH = run_dir / f"raw_calls_{stage}.jsonl"
+    _FIXED_BLOBS_PATH = run_dir / "fixed_blobs.json"
+    _FIXED_BLOBS = json.loads(_FIXED_BLOBS_PATH.read_text()) if _FIXED_BLOBS_PATH.exists() else {}
+
+
+def set_raw_context(**ctx: Any) -> None:
+    """Tag the next calls (which question/chunk) and reset the per-context round counter."""
+    global _RAW_CTX, _RAW_ROUND
+    _RAW_CTX = ctx
+    _RAW_ROUND = 0
+
+
+def _store_fixed_blob(kind: str, content: Any) -> str:
+    text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False, sort_keys=True)
+    h = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+    if h not in _FIXED_BLOBS:
+        _FIXED_BLOBS[h] = {"kind": kind, "content": content}
+        if _FIXED_BLOBS_PATH is not None:
+            _FIXED_BLOBS_PATH.write_text(json.dumps(_FIXED_BLOBS, ensure_ascii=False, indent=2))
+    return h
+
+
+def _write_raw_call(payload: dict[str, Any], data: dict[str, Any], t0: float, t1: float) -> None:
+    global _RAW_ROUND
+    # Request: dereference the (constant) system prompt + tool schemas by hash; keep everything
+    # else verbatim (messages incl. prior tool results = the raw input sent that round).
+    msgs = []
+    for m in payload.get("messages", []):
+        if m.get("role") == "system":
+            msgs.append({"role": "system", "__fixed_hash__": _store_fixed_blob("system_prompt", m.get("content"))})
+        else:
+            msgs.append(m)
+    tools = payload.get("tools")
+    tools_ref = None
+    if tools is not None:
+        tools_ref = {"__fixed_hash__": _store_fixed_blob("tool_schemas", tools), "n_tools": len(tools)}
+    params = {k: payload[k] for k in _FIXED_PARAM_KEYS if k in payload}  # no api key (keys live in headers)
+
+    choice = (data.get("choices") or [{}])[0]
+    msg = choice.get("message") or {}
+    resp = {
+        "content": msg.get("content"),
+        "tool_calls": [
+            {"id": tc.get("id"), "name": (tc.get("function") or {}).get("name"),
+             "arguments": (tc.get("function") or {}).get("arguments")}
+            for tc in (msg.get("tool_calls") or [])
+        ],
+        "finish_reason": choice.get("finish_reason"),
+        "model": data.get("model"),
+        "provider": data.get("provider"),
+        "usage": data.get("usage"),  # includes prompt_tokens_details.cached_tokens + reasoning_tokens
+    }
+    rec = {
+        "ctx": _RAW_CTX,
+        "round": _RAW_ROUND,
+        "ts_before": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
+        "ts_after": datetime.fromtimestamp(t1, timezone.utc).isoformat(),
+        "latency_s": round(t1 - t0, 3),
+        "request": {"messages": msgs, "tools": tools_ref, "params": params},
+        "response": resp,
+    }
+    _RAW_ROUND += 1
+    with _RAW_TRACE_PATH.open("a") as f:  # type: ignore[union-attr]
+        f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
+
 
 def install_usage_hook() -> None:
-    """Tee every chat/completions response's usage+provider+latency into _USAGE."""
+    """Tee every chat/completions response's usage+provider+latency into _USAGE.
+
+    When set_raw_trace() is active, also append the full request/response to the raw trace.
+    """
     import memstate.llm.groq_chat as gc
 
     orig = gc._groq_completion_post
@@ -66,14 +152,20 @@ def install_usage_hook() -> None:
     async def patched(client, *, headers, payload):  # type: ignore[no-untyped-def]
         t0 = time.time()
         data = await orig(client, headers=headers, payload=payload)
+        t1 = time.time()
         _USAGE.append(
             {
                 "usage": data.get("usage"),
                 "provider": data.get("provider"),
                 "model": data.get("model"),
-                "latency_s": round(time.time() - t0, 3),
+                "latency_s": round(t1 - t0, 3),
             }
         )
+        if _RAW_TRACE_PATH is not None:
+            try:
+                _write_raw_call(payload, data, t0, t1)
+            except Exception as e:  # never let logging break a run
+                print(f"[raw-trace] write failed: {e}", flush=True)
         return data
 
     gc._groq_completion_post = patched
@@ -290,6 +382,7 @@ def stage_ingest(cfg: dict[str, Any], run_dir: Path) -> None:
         return
 
     install_usage_hook()
+    set_raw_trace(run_dir, "ingest")
     from memstate.config import get_settings
 
     kuzu_path = run_dir / "memstate.kuzu"
@@ -324,6 +417,7 @@ def stage_ingest(cfg: dict[str, Any], run_dir: Path) -> None:
                 messages = running + [{"role": "user", "content": ch["text"]}]
             else:
                 messages = [{"role": "user", "content": ch["text"]}]
+            set_raw_context(stage="ingest", chunk_index=i, session_num=ch["session_num"])
             reply, tool_log, used_model, usage, latency = chat_once_retry(
                 store,
                 settings,
@@ -430,6 +524,7 @@ def stage_answer(cfg: dict[str, Any], run_dir: Path) -> None:
     os.environ["MEMSTATE_GROQ_API_KEY"] = key  # direct field (validator fallback is unreliable)
 
     install_usage_hook()
+    set_raw_trace(run_dir, "answer")
     from memstate.config import get_settings
 
     conv = load_conversation(cfg["data_path"], cfg["conv_idx"])
@@ -458,6 +553,7 @@ def stage_answer(cfg: dict[str, Any], run_dir: Path) -> None:
             settings = get_settings()
             question = q["question"]
             msg = f"Reference date: {last_date}\n{question}"
+            set_raw_context(stage="answer", index=i, id=q.get("id") or f"conv{cfg['conv_idx']}_q{i}")
             reply, tool_log, used_model, usage, latency = chat_once_retry(
                 store,
                 settings,
