@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 import httpx
 
-from memstate.llm.groq_chat import GROQ_CHAT_URL, groq_post_chat_completions_with_retries
+from memstate.llm.groq_chat import groq_post_chat_completions_with_retries
 from memstate.llm.tools_schema import INTENT_CLASSIFY_SYSTEM, IntentRoute
 
 Provider = Literal["ollama", "groq"]
