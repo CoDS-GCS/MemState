@@ -85,6 +85,31 @@ def drain_usage() -> list[dict[str, Any]]:
     return out
 
 
+def round_records(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Per-model-call detail for future runs: one record per LLM round.
+
+    latency_s is the wall time of that single chat/completions call (timestamped
+    before/after in install_usage_hook). Lets retrieval time (all rounds except the
+    last + DB time) be split from answer time (the last round). Also persists
+    cached_tokens, which sum_usage drops.
+    """
+    out: list[dict[str, Any]] = []
+    for e in entries:
+        u = e.get("usage") or {}
+        ptd = u.get("prompt_tokens_details") or {}
+        ctd = u.get("completion_tokens_details") or {}
+        out.append({
+            "model": e.get("model"),
+            "latency_s": e.get("latency_s"),
+            "prompt_tokens": u.get("prompt_tokens"),
+            "completion_tokens": u.get("completion_tokens"),
+            "total_tokens": u.get("total_tokens"),
+            "reasoning_tokens": ctd.get("reasoning_tokens"),
+            "cached_tokens": ptd.get("cached_tokens"),
+        })
+    return out
+
+
 def sum_usage(entries: list[dict[str, Any]]) -> dict[str, Any]:
     pt = ct = tt = rt = 0
     cost = 0.0
@@ -320,6 +345,7 @@ def stage_ingest(cfg: dict[str, Any], run_dir: Path) -> None:
                 "reply": reply,
                 "tool_calls": tool_log,
                 "usage": u,
+                "llm_rounds": round_records(usage),
                 "latency_s": latency,
                 "used_model": used_model,
                 "hit_tool_round_cap": hit_cap,
@@ -457,6 +483,7 @@ def stage_answer(cfg: dict[str, Any], run_dir: Path) -> None:
                 "prediction": reply,
                 "v1_query_probe": probe,
                 "usage": u,
+                "llm_rounds": round_records(usage),
                 "latency_s": latency,
                 "used_model": used_model,
                 "hit_tool_round_cap": hit_cap,

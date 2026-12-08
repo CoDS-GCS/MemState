@@ -48,3 +48,27 @@ _LLM time = total latency − measured DB/tool time. Per-model-call latencies we
 
 - Tool/DB time is **0.03%** of total latency (mean) — gpt-5 generation dominates.
 - Per-question DB copy on disk: **4.5 MB data (memstate.kuzu) + 16 MB WAL = ~20.5 MB per per-question copy**; copies are **deleted after each question** (`answer_dbs/` is empty).
+
+## Answer-stage token breakdown — per round, averaged over questions
+
+_152 questions, 898 model-calls total (rounds = usage.llm_calls). tiktoken **o200k_base** (gpt-5 maps to it); text counts are **approximate** — they omit OpenAI message/tool formatting overhead. Reconstructed prompt covers 102.1% of recorded prompt_tokens._
+
+| component | per-round | rec/calc | exact? | source |
+|---|---|---|---|---|
+| PROMPT tokens / round (API) | 9948.2 | recorded | exact | results.jsonl usage.prompt_tokens / usage.llm_calls (summed) |
+|   • fixed: system prompt | 1722 | calculated | approx | token_breakdown.fixed_text_tokens() on build_chat_system_prompt('query') |
+|   • fixed: tool schemas | 1376 | calculated | approx | token_breakdown.fixed_text_tokens() on tools_for_intent_route('query') (7 tools, json.dumps) |
+|   • question (resent each round) | 27.1 | calculated | approx | token_breakdown: tok(results.jsonl message_sent), per round |
+|   • earlier tool-call msgs + results resent | 7035.9 | calculated | approx | token_breakdown: tok(results.jsonl tool_calls[].args/.result), cumulative per round |
+|   • cached prompt tokens |  | NOT RECORDED |  | usage.prompt_tokens_details.cached_tokens — NOT RECORDED (dropped by sum_usage) |
+|   • uncached prompt tokens |  | NOT RECORDED |  | prompt_tokens - cached_tokens — NOT RECORDED (cached unknown) |
+| COMPLETION tokens / round (API) | 474.6 | recorded | exact | results.jsonl usage.completion_tokens / usage.llm_calls (summed) |
+|   • reasoning tokens / round | 427.5 | recorded | exact | results.jsonl usage.reasoning_tokens / usage.llm_calls (summed) |
+|   • visible output / round | 47.2 | calculated | exact-arith | (usage.completion_tokens - usage.reasoning_tokens) / usage.llm_calls |
+| TOTAL tokens / round (API) | 10422.8 | recorded | exact | results.jsonl usage.total_tokens / usage.llm_calls (summed) |
+
+### Per-model-call latency (Task 2)
+
+- **This run:** NOT RECORDED (only per-question total latency_s in results.jsonl; per-round latencies were computed in-memory by install_usage_hook but not persisted)
+- **Retrieval-vs-answer split:** NOT AVAILABLE for this run (needs per-round latency)
+- **Future runs:** harness.py now persists results.jsonl[].llm_rounds[].latency_s (round_records(); timestamps before/after each model call in install_usage_hook), so future runs can split retrieval time (rounds 1..n-1 latency + DB time) from answer time (last round latency). Not backfilled.
