@@ -1,0 +1,104 @@
+{
+  "run_id": "conv0_A_full",
+  "judge_model": "gpt-5-2025-08-07",
+  "judge_models_seen": [
+    "gpt-5-2025-08-07"
+  ],
+  "prompt_source": "Mem0 memory-benchmarks 59ce4ee (no-evidence variant); see prompts/judge_prompt.txt",
+  "overall": {
+    "memstate": {
+      "correct": 100,
+      "total": 152,
+      "accuracy": 65.79
+    },
+    "mem0_baseline": {
+      "correct": 109,
+      "total": 152,
+      "accuracy": 71.71
+    },
+    "mem0_session_date": {
+      "correct": 130,
+      "total": 152,
+      "accuracy": 85.53
+    }
+  },
+  "per_category": {
+    "1": {
+      "label": "multi-hop",
+      "memstate": {
+        "correct": 24,
+        "total": 32,
+        "accuracy": 75.0
+      },
+      "mem0_baseline": {
+        "correct": 27,
+        "total": 32,
+        "accuracy": 84.38
+      },
+      "mem0_session_date": {
+        "correct": 27,
+        "total": 32,
+        "accuracy": 84.38
+      }
+    },
+    "2": {
+      "label": "temporal",
+      "memstate": {
+        "correct": 13,
+        "total": 37,
+        "accuracy": 35.14
+      },
+      "mem0_baseline": {
+        "correct": 6,
+        "total": 37,
+        "accuracy": 16.22
+      },
+      "mem0_session_date": {
+        "correct": 36,
+        "total": 37,
+        "accuracy": 97.3
+      }
+    },
+    "3": {
+      "label": "open-domain",
+      "memstate": {
+        "correct": 9,
+        "total": 13,
+        "accuracy": 69.23
+      },
+      "mem0_baseline": {
+        "correct": 13,
+        "total": 13,
+        "accuracy": 100.0
+      },
+      "mem0_session_date": {
+        "correct": 13,
+        "total": 13,
+        "accuracy": 100.0
+      }
+    },
+    "4": {
+      "label": "single-hop",
+      "memstate": {
+        "correct": 54,
+        "total": 70,
+        "accuracy": 77.14
+      },
+      "mem0_baseline": {
+        "correct": 63,
+        "total": 70,
+        "accuracy": 90.0
+      },
+      "mem0_session_date": {
+        "correct": 54,
+        "total": 70,
+        "accuracy": 77.14
+      }
+    }
+  },
+  "judge_tokens": {
+    "prompt": 114009,
+    "completion": 40650,
+    "total": 154659
+  }
+}
