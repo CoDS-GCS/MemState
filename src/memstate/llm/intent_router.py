@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 import httpx
 
-from memstate.llm.groq_chat import groq_post_chat_completions_with_retries
+from memstate.llm.groq_chat import groq_post_chat_completions_with_retries, model_is_gpt5
 from memstate.llm.tools_schema import INTENT_CLASSIFY_SYSTEM, IntentRoute
 
 Provider = Literal["ollama", "groq"]
@@ -55,9 +55,13 @@ async def _classify_groq(*, api_key: str, model: str, user_content: str) -> Inte
             {"role": "system", "content": INTENT_CLASSIFY_SYSTEM},
             {"role": "user", "content": user_content},
         ],
-        "temperature": 0,
-        "max_tokens": 16,
     }
+    # GPT-5 accepts only its default temperature (1) and uses max_completion_tokens.
+    if model_is_gpt5(model):
+        payload["max_completion_tokens"] = 16
+    else:
+        payload["temperature"] = 0
+        payload["max_tokens"] = 16
     async with httpx.AsyncClient(timeout=60.0) as client:
         data = await groq_post_chat_completions_with_retries(
             client,

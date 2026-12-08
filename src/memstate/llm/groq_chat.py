@@ -34,6 +34,12 @@ def groq_chat_url() -> str:
         return GROQ_CHAT_URL
     return f"{base}/chat/completions"
 
+
+def model_is_gpt5(model: str) -> bool:
+    """GPT-5 models accept only their default temperature (1) and use max_completion_tokens."""
+    return "gpt-5" in (model or "").lower()
+
+
 # Long read timeout: large prompts + tool rounds can exceed Cloudflare/Groq limits anyway,
 # but a generous client timeout avoids local premature aborts on slow responses.
 GROQ_HTTP_TIMEOUT = httpx.Timeout(connect=30.0, read=600.0, write=120.0, pool=30.0)
@@ -102,6 +108,7 @@ async def _groq_completion_post(
     backoff_cap = float(settings.groq_rate_limit_backoff_cap_seconds)
     parse_fixes = 0
     url = groq_chat_url()
+    is_gpt5 = model_is_gpt5(str(payload.get("model") or ""))
 
     while True:
         r: httpx.Response | None = None
@@ -126,7 +133,11 @@ async def _groq_completion_post(
                 raise
             code = (err_body.get("error") or {}).get("code")
             if code == "output_parse_failed" and parse_fixes < 2:
-                payload["temperature"] = 0
+                # GPT-5 rejects an explicit temperature; only set it for other models.
+                if is_gpt5:
+                    payload.pop("temperature", None)
+                else:
+                    payload["temperature"] = 0
                 payload["tool_choice"] = "required"
                 parse_fixes += 1
                 continue
@@ -169,9 +180,11 @@ async def run_groq_chat(
                 "messages": full,
                 "tools": tool_defs,
                 "tool_choice": "auto",
-                "temperature": 0.2,
                 "parallel_tool_calls": False,
             }
+            # GPT-5 accepts only its default temperature (1); other models use 0.2.
+            if not model_is_gpt5(model):
+                payload["temperature"] = 0.2
 
             data = await _groq_completion_post(
                 client,
