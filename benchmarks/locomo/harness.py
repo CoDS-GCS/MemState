@@ -212,6 +212,42 @@ def chat_once(store, settings, *, messages, model, intent, max_rounds, intent_tu
     return result.get("reply", ""), result.get("tool_log", []), result.get("model"), usage, latency
 
 
+_RETRY_STATUS = {429, 500, 502, 503, 504, 529}
+
+
+def _is_retryable(e: Exception) -> bool:
+    import httpx
+    from fastapi import HTTPException
+
+    if isinstance(e, HTTPException):
+        return getattr(e, "status_code", None) in _RETRY_STATUS
+    if isinstance(e, (httpx.TransportError, httpx.TimeoutException)):
+        return True
+    s = str(e).lower()
+    return any(x in s for x in ("rate limit", "429", "timeout", "temporarily",
+                                "overloaded", "500", "502", "503", "504", "529"))
+
+
+def chat_once_retry(store, settings, *, messages, model, intent, max_rounds, intent_turns,
+                    max_attempts: int = 6, base_delay: float = 3.0, label: str = ""):
+    """Harness-level retry around chat_once for transient 429/5xx; no MemState behaviour change."""
+    import random
+
+    attempt = 0
+    while True:
+        try:
+            return chat_once(store, settings, messages=messages, model=model, intent=intent,
+                             max_rounds=max_rounds, intent_turns=intent_turns)
+        except Exception as e:  # noqa: BLE001
+            attempt += 1
+            if attempt >= max_attempts or not _is_retryable(e):
+                raise
+            delay = min(base_delay * (2 ** (attempt - 1)), 60.0) + random.uniform(0.0, 1.5)
+            print(f"[retry] {label} attempt {attempt}/{max_attempts} "
+                  f"after {type(e).__name__}: {str(e)[:140]}; sleeping {delay:.1f}s", flush=True)
+            time.sleep(delay)
+
+
 # --------------------------------------------------------------------------- ingest stage
 
 
@@ -223,6 +259,10 @@ def stage_ingest(cfg: dict[str, Any], run_dir: Path) -> None:
     os.environ["MEMSTATE_GROQ_MODEL"] = ing["model"]
     os.environ["GROQ_API_KEY"] = key
     os.environ["MEMSTATE_GROQ_API_KEY"] = key  # direct field (validator fallback is unreliable)
+
+    if (run_dir / "ingest_summary.json").exists() and (run_dir / "post_ingest_snapshot" / "memstate.kuzu").exists():
+        print("[ingest] already complete (ingest_summary.json + snapshot present); skipping.", flush=True)
+        return
 
     install_usage_hook()
     from memstate.config import get_settings
@@ -259,7 +299,7 @@ def stage_ingest(cfg: dict[str, Any], run_dir: Path) -> None:
                 messages = running + [{"role": "user", "content": ch["text"]}]
             else:
                 messages = [{"role": "user", "content": ch["text"]}]
-            reply, tool_log, used_model, usage, latency = chat_once(
+            reply, tool_log, used_model, usage, latency = chat_once_retry(
                 store,
                 settings,
                 messages=messages,
@@ -267,6 +307,7 @@ def stage_ingest(cfg: dict[str, Any], run_dir: Path) -> None:
                 intent="ingest",
                 max_rounds=cfg.get("ingest_max_tool_rounds", 32),
                 intent_turns=cfg.get("intent_turns", 8),
+                label=f"ingest chunk {i}",
             )
             u = sum_usage(usage)
             totals.append(u)
@@ -373,17 +414,25 @@ def stage_answer(cfg: dict[str, Any], run_dir: Path) -> None:
     results_path = run_dir / "results.jsonl"
     qdir = run_dir / "answer_dbs"
     qdir.mkdir(exist_ok=True)
-    totals = []
-    print(f"[answer] questions={len(questions)} model={ans['model']}")
-    with results_path.open("w") as rf:
+    done_ids: set[int] = set()
+    if results_path.exists():
+        for line in results_path.read_text().splitlines():
+            if line.strip():
+                done_ids.add(json.loads(line)["index"])
+    mode = "a" if done_ids else "w"
+    print(f"[answer] questions={len(questions)} model={ans['model']} "
+          f"(resume: {len(done_ids)} already done)", flush=True)
+    with results_path.open(mode) as rf:
         for i, q in enumerate(questions):
+            if i in done_ids:
+                continue
             qdb = qdir / f"q{i}" / "memstate.kuzu"
             _copy_kuzu(snap_db, qdb)
             store = fresh_store(str(qdb))
             settings = get_settings()
             question = q["question"]
             msg = f"Reference date: {last_date}\n{question}"
-            reply, tool_log, used_model, usage, latency = chat_once(
+            reply, tool_log, used_model, usage, latency = chat_once_retry(
                 store,
                 settings,
                 messages=[{"role": "user", "content": msg}],
@@ -391,10 +440,10 @@ def stage_answer(cfg: dict[str, Any], run_dir: Path) -> None:
                 intent="query",
                 max_rounds=cfg.get("answer_max_tool_rounds", 32),
                 intent_turns=cfg.get("intent_turns", 8),
+                label=f"answer q{i}",
             )
             probe = _query_probe(store, question, cfg.get("query_probe_top_k", 200))
             u = sum_usage(usage)
-            totals.append(u)
             hit_cap = reply.startswith("Stopped after ") and "tool rounds" in reply
             rec = {
                 "index": i,
@@ -417,21 +466,87 @@ def stage_answer(cfg: dict[str, Any], run_dir: Path) -> None:
             # keep disk bounded during big runs
             shutil.rmtree(qdir / f"q{i}", ignore_errors=True)
             print(f"  q{i+1}/{len(questions)} cat{q.get('category')} tools={len(tool_log)} "
-                  f"tok={u['total_tokens']} {latency}s")
+                  f"tok={u['total_tokens']} {latency}s", flush=True)
 
-    agg = _agg_totals(totals)
+    # Aggregate from the full results file (resume-safe).
+    recs = [json.loads(l) for l in results_path.read_text().splitlines() if l.strip()]
+    agg = _agg_totals([r["usage"] for r in recs])
+    cat_counts: dict[int, int] = {}
+    for r in recs:
+        cat_counts[r["category"]] = cat_counts.get(r["category"], 0) + 1
     census = _tool_census(results_path)
+    evmap = build_evidence_map(run_dir, cfg)
     summary = {
         "stage": "answer",
         "model": ans["model"],
-        "n_questions": len(questions),
+        "n_questions": len(recs),
+        "questions_per_category": dict(sorted(cat_counts.items())),
         "reference_date": last_date,
         "answer_tool_census": census,
         "usage_totals": agg,
         "cost_estimate_usd": _estimate_cost(agg, ans["model"], cfg.get("pricing", {})),
+        "evidence_map_dia_ids_not_unique": evmap["dia_ids_not_mapped_to_exactly_one_chunk"],
     }
     (run_dir / "answer_summary.json").write_text(json.dumps(summary, indent=2, default=str))
-    print(f"[answer] done: {len(questions)} questions tok={agg['total_tokens']}")
+    print(f"[answer] done: {len(recs)} questions tok={agg['total_tokens']} "
+          f"per_cat={dict(sorted(cat_counts.items()))}", flush=True)
+
+
+_WRITE_TOOLS = frozenset({
+    "memory_create_topic", "memory_update_topic", "memory_delete_topic",
+    "memory_add_relationship", "memory_remove_relationship", "memory_append_field",
+    "memory_delete_field", "memory_set_field_ref", "memory_nest_fields_in_topic",
+    "memory_unnest_fields_in_topic", "memory_promote_fields_to_nested_topic",
+    "memory_undo_promote_nested_topic",
+})
+
+
+def build_evidence_map(run_dir: Path, cfg: dict[str, Any]) -> dict[str, Any]:
+    """From the ingest log (not reasoning): dia_id -> chunk(s) -> write tool calls on those chunks.
+
+    Also maps every question's evidence dia_ids through that index. Flags any dia_id that did
+    not land in exactly one chunk.
+    """
+    conv = load_conversation(cfg["data_path"], cfg["conv_idx"])
+    questions = _questions_for(cfg, conv)
+    ing_log = [json.loads(l) for l in (run_dir / "ingest_log.jsonl").read_text().splitlines() if l.strip()]
+
+    dia2chunks: dict[str, list[int]] = {}
+    chunk_writes: dict[int, list[dict[str, Any]]] = {}
+    chunk_session: dict[int, int] = {}
+    for c in ing_log:
+        ci = c["chunk_index"]
+        chunk_session[ci] = c["session_num"]
+        chunk_writes[ci] = [
+            {"tool": t["tool"], "args": t["args"], "result": t.get("result")}
+            for t in c["tool_calls"] if t["tool"] in _WRITE_TOOLS
+        ]
+        for d in c["dia_ids"]:
+            dia2chunks.setdefault(str(d), []).append(ci)
+
+    not_unique = {d: cs for d, cs in dia2chunks.items() if len(cs) != 1}
+
+    emap = []
+    for i, q in enumerate(questions):
+        ev = [str(e) for e in (q.get("evidence") or [])]
+        detail = []
+        for d in ev:
+            cs = dia2chunks.get(d, [])
+            writes = [w for ci in cs for w in chunk_writes.get(ci, [])]
+            detail.append({"dia_id": d, "chunk_indices": cs,
+                           "sessions": [chunk_session.get(ci) for ci in cs],
+                           "write_tool_calls": writes})
+        emap.append({"index": i, "category": q.get("category"), "question": q["question"],
+                     "gold": q.get("answer"), "evidence": ev, "evidence_detail": detail})
+
+    out = {
+        "n_questions": len(questions),
+        "n_chunks": len(ing_log),
+        "dia_ids_not_mapped_to_exactly_one_chunk": not_unique,
+        "questions": emap,
+    }
+    (run_dir / "evidence_map.json").write_text(json.dumps(out, indent=2, default=str))
+    return out
 
 
 def _query_probe(store, question: str, top_k: int) -> dict[str, Any]:
@@ -580,7 +695,7 @@ def run_pipeline(cfg_path: str, run_id: str, stages: list[str]) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["ingest", "answer", "pipeline"])
+    ap.add_argument("stage", choices=["ingest", "answer", "pipeline", "evidence-map"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--stages", default="ingest,answer")
@@ -599,6 +714,11 @@ def main() -> None:
         stage_ingest(cfg, run_dir)
     elif args.stage == "answer":
         stage_answer(cfg, run_dir)
+    elif args.stage == "evidence-map":
+        out = build_evidence_map(run_dir, cfg)
+        print(json.dumps({"n_questions": out["n_questions"], "n_chunks": out["n_chunks"],
+                          "dia_ids_not_unique": out["dia_ids_not_mapped_to_exactly_one_chunk"]},
+                         indent=2))
 
 
 if __name__ == "__main__":
