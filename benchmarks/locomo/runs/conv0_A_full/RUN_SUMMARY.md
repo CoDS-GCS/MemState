@@ -33,3 +33,18 @@ Unmodified MemState behaviour. Ingest = gpt-oss-120b via OpenRouter; answer = gp
 - **Ingest tool-round-cap hits:** 0 · **Answer cap hits:** 0
 
 _No judge/accuracy in this run — predictions are in results.jsonl for later scoring._
+## Answer-stage per-question timing (152 Q)
+
+_LLM time = total latency − measured DB/tool time. Per-model-call latencies were not persisted, so DB/tool time was measured by replaying each question's logged read-tool calls against a copy of the post-ingest DB (local reads, no LLM)._
+
+| metric | mean | p50 | p95 | min | max |
+|---|---|---|---|---|---|
+| total latency (s) | 42.174 | 35.0145 | 87.1448 | 9.949 | 124.438 |
+| LLM+overhead (s) | 42.1596 | 35.0008 | 87.1176 | 9.944 | 124.4123 |
+| tool/DB time (s) | 0.0144 | 0.0119 | 0.0311 | 0.0005 | 0.0626 |
+| tool calls | 4.9079 | 4.0 | 11.0 | 1 | 14 |
+| LLM calls (rounds) | 5.9079 | 5.0 | 12.0 | 2 | 15 |
+| tokens | 61577.0921 | 43425.5 | 166487.0 | 6893 | 279269 |
+
+- Tool/DB time is **0.03%** of total latency (mean) — gpt-5 generation dominates.
+- Per-question DB copy on disk: **4.5 MB data (memstate.kuzu) + 16 MB WAL = ~20.5 MB per per-question copy**; copies are **deleted after each question** (`answer_dbs/` is empty).
