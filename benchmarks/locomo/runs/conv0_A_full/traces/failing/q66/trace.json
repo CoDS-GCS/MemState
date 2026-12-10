@@ -1,0 +1,179 @@
+{
+  "index": 66,
+  "id": "conv0_q66",
+  "category": 1,
+  "question": "What does Melanie do with her family on hikes?",
+  "gold": "Roast marshmallows, tell stories",
+  "prediction": "She hikes mountain trails with her family and explores forests together.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer does not mention roasting marshmallows or telling stories, so none of the gold items are present.",
+  "gold_processed": "Roast marshmallows, tell stories",
+  "evidence": [
+    {
+      "dia_id": "D16:4",
+      "locomo_text": "Melanie: Thanks, Caroline! It's awesome seeing the kids get excited learning something new about nature. Those moments make being a parent worth it. We roasted marshmallows and shared stories around the campfire. Those simple moments make the best memories. What inspires you with your volunteering?",
+      "chunk_indices": [
+        172
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "photo_comment",
+            "value": "Amazing photo with yellow leaves; looks cozy and the excitement is contagious.",
+            "field_type": "string",
+            "why_changed": "Added comment from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7f253df3-02c8-445b-961e-be30a688cf16"
+          },
+          "store_location": {
+            "version_id": "7f253df3-02c8-445b-961e-be30a688cf16",
+            "topic": "Caroline",
+            "field": "photo_comment",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "little_things_excitement",
+            "value": "Seeing how excited they get for the little things is awesome and contagious.",
+            "field_type": "string",
+            "why_changed": "Added observation from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "52f1e0c8-84bf-47e1-a4f1-ef875ab2f018"
+          },
+          "store_location": {
+            "version_id": "52f1e0c8-84bf-47e1-a4f1-ef875ab2f018",
+            "topic": "Caroline",
+            "field": "little_things_excitement",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "kids_nature_excitement",
+            "value": "Kids get excited learning something new about nature, making parenting worth it.",
+            "field_type": "string",
+            "why_changed": "Added observation from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "6b9464b2-854c-48e7-92c4-323345074e80"
+          },
+          "store_location": {
+            "version_id": "6b9464b2-854c-48e7-92c4-323345074e80",
+            "topic": "Melanie",
+            "field": "kids_nature_excitement",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "campfire_memory",
+            "value": "Roasted marshmallows and shared stories around the campfire; simple moments make the best memories.",
+            "field_type": "string",
+            "why_changed": "Added detail from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "9e53b8ad-5821-498a-9826-cc978ea05835"
+          },
+          "store_location": {
+            "version_id": "9e53b8ad-5821-498a-9826-cc978ea05835",
+            "topic": "Melanie",
+            "field": "campfire_memory",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D10:12",
+      "locomo_text": "Melanie: We always look forward to our family camping trip. We roast marshmallows, tell stories around the campfire and just enjoy each other's company. It's the highlight of our summer!",
+      "chunk_indices": [
+        103
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "family_activity_answer",
+            "value": "We always look forward to our family camping trip. We roast marshmallows, tell stories around the campfire and just enjoy each other's company. It's the highlight of our summer!"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f65effa3-f63c-429d-b832-0cb9f32195d6"
+          },
+          "store_location": {
+            "version_id": "f65effa3-f63c-429d-b832-0cb9f32195d6",
+            "topic": "Melanie",
+            "field": "family_activity_answer",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)"
+  ]
+}

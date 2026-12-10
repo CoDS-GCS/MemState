@@ -1,0 +1,144 @@
+{
+  "index": 151,
+  "id": "conv0_q151",
+  "category": 4,
+  "question": "What did Melanie do after the road trip to relax?",
+  "gold": "Went on a nature walk or hike",
+  "prediction": "She took the kids to the park yesterday (Oct 21), which they loved.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer says she took the kids to the park, which does not match the gold answer of going on a nature walk or hike.",
+  "gold_processed": "Went on a nature walk or hike",
+  "evidence": [
+    {
+      "dia_id": "D18:17",
+      "locomo_text": "Melanie: Thanks, Caroline! Yup, we just did it yesterday! The kids loved it and it was a nice way to relax after the road trip.",
+      "chunk_indices": [
+        202
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "utterance",
+            "value": "Glad you got some R&R after the drive. Nature sure seems to refresh us, huh?",
+            "field_type": "string",
+            "why_changed": "Added latest spoken line",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "1d84143a-20b4-4155-a931-5559dccef566"
+          },
+          "store_location": {
+            "version_id": "1d84143a-20b4-4155-a931-5559dccef566",
+            "topic": "Caroline",
+            "field": "utterance",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "utterance",
+            "value": "Thanks, Caroline! Yup, we just did it yesterday! The kids loved it and it was a nice way to relax after the road trip.",
+            "field_type": "string",
+            "why_changed": "Added latest spoken line",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "3ff8115c-f2c3-4710-aec2-0fd7d1aa0889"
+          },
+          "store_location": {
+            "version_id": "3ff8115c-f2c3-4710-aec2-0fd7d1aa0889",
+            "topic": "Melanie",
+            "field": "utterance",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "self_care_reflection"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "roadtrip_accident"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "me_time_activities"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "status_update"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "reading_book"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "activity"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)"
+  ]
+}

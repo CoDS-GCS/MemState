@@ -1,0 +1,146 @@
+{
+  "index": 14,
+  "id": "conv0_q14",
+  "category": 3,
+  "question": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+  "gold": "Likely no",
+  "prediction": "I don’t know. She’s said she wants to pursue counseling to make sure people have someone to talk to and to create a safe, welcoming place—and she’s noted that the support she received was really helpful. That ties her interest to valuing support, but whether she’d have chosen the same path without that support isn’t clear.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The gold answer asserts 'likely no,' while the generated answer expresses uncertainty and does not include that conclusion.",
+  "gold_processed": "Likely no",
+  "evidence": [
+    {
+      "dia_id": "D4:15",
+      "locomo_text": "Caroline: Thanks, Melanie. It really mattered. My own journey and the support I got made a huge difference. Now I want to help people go through it too. I saw how counseling and support groups improved my life, so I started caring more about mental health and understanding myself. Now I'm passionate about creating a safe, inviting place for people to grow.",
+      "chunk_indices": [
+        37
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "counseling_focus",
+            "value": "Now I'm passionate about creating a safe, inviting place for people to grow and helping them through their journeys.",
+            "field_type": "string",
+            "why_changed": "Added new motivation after conversation with Melanie"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "9806fb86-1418-4955-b5db-02830bab52e0"
+          },
+          "store_location": {
+            "version_id": "9806fb86-1418-4955-b5db-02830bab52e0",
+            "topic": "Caroline",
+            "field": "counseling_focus",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D3:5",
+      "locomo_text": "Caroline: Thanks Mel! Your kind words mean a lot. Sharing our experiences isn't always easy, but I feel it's important to help promote understanding and acceptance. I've been blessed with loads of love and support throughout this journey, and I want to pass it on to others. By sharing our stories, we can build a strong, supportive community of hope.",
+      "chunk_indices": [
+        20
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "statement",
+            "value": "Thanks Mel! Your kind words mean a lot. Sharing our experiences isn't always easy, but I feel it's important to help promote understanding and acceptance. I've been blessed with loads of love and support throughout this journey, and I want to pass it on to others. By sharing our stories, we can build a strong, supportive community of hope."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f3d24ae6-3ff2-45d9-91cd-b39217457105"
+          },
+          "store_location": {
+            "version_id": "f3d24ae6-3ff2-45d9-91cd-b39217457105",
+            "topic": "Caroline",
+            "field": "statement",
+            "history_position": 24,
+            "history_len": 27,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "statement",
+            "value": "Yeah, Caroline! It takes courage to talk about our own stories. But it's in these vulnerable moments that we bond and understand each other. We all have our different paths, but if we share them, we show people that they're not alone. Our stories can be so inspiring and encouraging to others who are facing the same challenges. Thank you for using your voice to create love, acceptance, and hope. You're doing amazing!"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "c16a4a11-aa0a-450f-b4c6-65f328a99ace"
+          },
+          "store_location": {
+            "version_id": "c16a4a11-aa0a-450f-b4c6-65f328a99ace",
+            "topic": "Melanie",
+            "field": "statement",
+            "history_position": 21,
+            "history_len": 23,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "career_interest"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "support_system"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "personal_motivation"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "counseling_focus"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(counseling_focus)"
+  ]
+}

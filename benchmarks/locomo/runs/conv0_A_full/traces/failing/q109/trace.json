@@ -1,0 +1,152 @@
+{
+  "index": 109,
+  "id": "conv0_q109",
+  "category": 4,
+  "question": "What did Mel and her kids make during the pottery workshop?",
+  "gold": "pots",
+  "prediction": "They made ceramic bowls—Mel made a bowl, and the kids made a cup with a dog face.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The gold answer says they made pots, while the generated answer mentions bowls and a cup, which do not match, so there are no overlapping correct items.",
+  "gold_processed": "pots",
+  "evidence": [
+    {
+      "dia_id": "D8:2",
+      "locomo_text": "Melanie: Hey Caroline, it's been super busy here. So much since we talked! Last Fri I finally took my kids to a pottery workshop. We all made our own pots, it was fun and therapeutic!",
+      "chunk_indices": [
+        69
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "recent_message",
+            "value": "Hey Mel, what's up? Been a busy week since we talked.",
+            "field_type": "string",
+            "why_changed": "Added recent greeting from transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "8fce8df3-46ba-49e1-a295-f61a3f5e3770"
+          },
+          "store_location": {
+            "version_id": "8fce8df3-46ba-49e1-a295-f61a3f5e3770",
+            "topic": "Caroline",
+            "field": "recent_message",
+            "history_position": 1,
+            "history_len": 3,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "pottery_fan",
+            "value": "Took my kids to a pottery workshop last Friday; we all made our own pots and it was fun and therapeutic.",
+            "field_type": "string",
+            "why_changed": "Added pottery workshop experience from transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "645e5568-0383-4c61-84d3-3d86b2913ee0"
+          },
+          "store_location": {
+            "version_id": "645e5568-0383-4c61-84d3-3d86b2913ee0",
+            "topic": "Melanie",
+            "field": "pottery_fan",
+            "history_position": 0,
+            "history_len": 4,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "pottery_image_description",
+            "value": "A photography of a group of children making clay sculptures in a classroom.",
+            "field_type": "string",
+            "why_changed": "Stored image description from transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "dd382b36-4dc6-413b-ba77-910cc5264bc4"
+          },
+          "store_location": {
+            "version_id": "dd382b36-4dc6-413b-ba77-910cc5264bc4",
+            "topic": "Melanie",
+            "field": "pottery_image_description",
+            "history_position": 3,
+            "history_len": 5,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "pottery_project_completed"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "bowl_creation"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "figurines"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "pottery_image_description"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "bowls_comment"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(pottery_image_description)"
+  ]
+}

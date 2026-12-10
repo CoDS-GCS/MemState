@@ -1,0 +1,199 @@
+{
+  "index": 40,
+  "id": "conv0_q40",
+  "category": 1,
+  "question": "How many times has Melanie gone to the beach in 2023?",
+  "gold": 2,
+  "prediction": "I don’t know the exact count—just that she went at least once in 2023.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The gold answer is 2, but the generated answer only says “at least once” and does not include 2, so it contains no correct item.",
+  "gold_processed": "2",
+  "evidence": [
+    {
+      "dia_id": "D10:8",
+      "locomo_text": "Melanie: Wow, fantastic, Caroline! Bet the atmosphere was incredible. Oh yeah, we went to the beach recently. It was awesome! The kids had such a blast.",
+      "chunk_indices": [
+        101
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "pride_parade",
+            "value": "City held a pride parade with many people marching, waving flags, holding signs, celebrating love and diversity. Caroline missed it but felt it was a powerful reminder of the fight for equality and inclusivity, believing change is possible.",
+            "field_type": "string",
+            "why_changed": "Added new fact from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "c08e540c-52f2-4810-b0d9-088f4e6086fb"
+          },
+          "store_location": {
+            "version_id": "c08e540c-52f2-4810-b0d9-088f4e6086fb",
+            "topic": "Caroline",
+            "field": "pride_parade",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "beach_trip",
+            "value": "Went to the beach recently with kids playing frisbee and a kite on a sandy shore; Melanie described it as awesome.",
+            "field_type": "string",
+            "why_changed": "Added new fact from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "da67101c-3d5c-4599-83d2-f1d3a0ed935b"
+          },
+          "store_location": {
+            "version_id": "da67101c-3d5c-4599-83d2-f1d3a0ed935b",
+            "topic": "Melanie",
+            "field": "beach_trip",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D6:16",
+      "locomo_text": "Melanie: Glad you have support, Caroline! Unconditional love is so important. Here's a pic of my family camping at the beach. We love it, it brings us closer!",
+      "chunk_indices": [
+        54
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "support_system",
+            "value": "Great support system of love and encouragement that helped her accept and grow into her true self and transition.",
+            "field_type": "string",
+            "why_changed": "Added from transcript session 6",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "e52ad3f4-fa62-46f9-a99e-04139070409b"
+          },
+          "store_location": {
+            "version_id": "e52ad3f4-fa62-46f9-a99e-04139070409b",
+            "topic": "Caroline",
+            "field": "support_system",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "family_beach_camping",
+            "value": "Family camping at the beach around a campfire, which Melanie says brings them closer together.",
+            "field_type": "string",
+            "why_changed": "Added from transcript session 6",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f8a9ac19-81e0-4cf6-a7c7-73dc1bb316ba"
+          },
+          "store_location": {
+            "version_id": "f8a9ac19-81e0-4cf6-a7c7-73dc1bb316ba",
+            "topic": "Melanie",
+            "field": "family_beach_camping",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {},
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "beach_trip"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "family_beach_camping"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "session_10_2023_07_20"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "recent_camping_trip"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "camping_with_family"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "transcript_2023_10_13_10_31"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(beach_trip)",
+    "memory_get_field(family_beach_camping)",
+    "get_topic(all fields)"
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "index": 81,
+  "id": "conv0_q81",
+  "category": 3,
+  "question": "Would Caroline want to move back to her home country soon?",
+  "gold": "No; she's in the process of adopting children.",
+  "prediction": "I don’t know. She has moved away from her home country and mentions roots in Sweden, and as of Oct 22, 2023 she was actively building her life where she is (e.g., passed an adoption interview on Oct 20 and is engaged in local community work). There’s nothing that says she plans to move back soon.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The gold answer is 'No', but the generated answer says 'I don’t know' and does not affirm 'No', so it lacks the correct item.",
+  "gold_processed": "No",
+  "evidence": [
+    {
+      "dia_id": "D19:1",
+      "locomo_text": "Caroline: Woohoo Melanie! I passed the adoption agency interviews last Friday! I'm so excited and thankful. This is a big move towards my goal of having a family.",
+      "chunk_indices": [
+        206
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "adoption_interview_result",
+            "value": "passed",
+            "field_type": "string",
+            "why_changed": "recorded interview outcome",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "243021bd-39b2-404c-bd75-43e02bde5995"
+          },
+          "store_location": {
+            "version_id": "243021bd-39b2-404c-bd75-43e02bde5995",
+            "topic": "Caroline",
+            "field": "adoption_interview_result",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "adoption_interview_date",
+            "value": "2023-10-20",
+            "field_type": "date",
+            "why_changed": "date of interview",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "99484e36-752c-4ec8-9ce3-6e956d34c78c"
+          },
+          "store_location": {
+            "version_id": "99484e36-752c-4ec8-9ce3-6e956d34c78c",
+            "topic": "Caroline",
+            "field": "adoption_interview_date",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "adoption_emotion",
+            "value": "excited and thankful",
+            "field_type": "string",
+            "why_changed": "expressed feelings after interview",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "795962a4-5bc7-469a-b563-57b966f02f49"
+          },
+          "store_location": {
+            "version_id": "795962a4-5bc7-469a-b563-57b966f02f49",
+            "topic": "Caroline",
+            "field": "adoption_emotion",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "congratulations_message",
+            "value": "Congrats, Caroline! Adoption sounds awesome.",
+            "field_type": "string",
+            "why_changed": "added new congratulation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "a3dccefb-097f-4c63-bcd8-40da82ee03bb"
+          },
+          "store_location": {
+            "version_id": "a3dccefb-097f-4c63-bcd8-40da82ee03bb",
+            "topic": "Melanie",
+            "field": "congratulations_message",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "figurines",
+            "value": {
+              "bought_date": "2023-10-21",
+              "meaning": "remind me of family love"
+            },
+            "field_type": "json",
+            "why_changed": "recorded figurine purchase",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "505a77a4-3e9f-458b-8ec5-e58ee1674aac"
+          },
+          "store_location": {
+            "version_id": "505a77a4-3e9f-458b-8ec5-e58ee1674aac",
+            "topic": "Melanie",
+            "field": "figurines",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "question_vision_future",
+            "value": "What's your vision for the future?",
+            "field_type": "string",
+            "why_changed": "asked Caroline about future plans",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "c44e6417-409f-4567-8cae-bcb03bf5a46f"
+          },
+          "store_location": {
+            "version_id": "c44e6417-409f-4567-8cae-bcb03bf5a46f",
+            "topic": "Melanie",
+            "field": "question_vision_future",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D19:3",
+      "locomo_text": "Caroline: Thanks so much, Melanie! It's beautiful! It really brings home how much love's in families - both blood and the ones we choose. I hope to build my own family and put a roof over kids who haven't had that before. For me, adoption is a way of giving back and showing love and acceptance.",
+      "chunk_indices": [
+        207
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "adoption_interest",
+            "value": "Caroline says adoption is a way to give back, showing love and acceptance, and hopes to build her own family and provide a roof for kids who haven't had one."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "4d1f9c33-1d8c-436f-bf70-93d7a8f2f1d6"
+          },
+          "store_location": {
+            "version_id": "4d1f9c33-1d8c-436f-bf70-93d7a8f2f1d6",
+            "topic": "Caroline",
+            "field": "adoption_interest",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "adoption_support",
+            "value": "Melanie says giving a home to needy kids is a loving way to build a family, and those kids will be supported and happy in their new home."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "70f86b2b-eb30-44d2-b2fb-43482e6848f3"
+          },
+          "store_location": {
+            "version_id": "70f86b2b-eb30-44d2-b2fb-43482e6848f3",
+            "topic": "Melanie",
+            "field": "adoption_support",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "current"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic_schema(detail=current)"
+  ]
+}

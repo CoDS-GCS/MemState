@@ -1,0 +1,312 @@
+{
+  "index": 59,
+  "id": "conv0_q59",
+  "category": 3,
+  "question": "Would Caroline be considered religious?",
+  "gold": "Somewhat, but not extremely religious",
+  "prediction": "I don’t know—she hasn’t said she’s religious. She did make a stained‑glass window for a local church and keeps a necklace from her grandma that symbolizes love and faith to her, but there’s no clear statement that she considers herself religious.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The gold states she is somewhat but not extremely religious, whereas the generated answer expresses uncertainty and does not characterize her as somewhat religious.",
+  "gold_processed": "Somewhat, but not extremely religious",
+  "evidence": [
+    {
+      "dia_id": "D14:19",
+      "locomo_text": "Caroline: Thanks! It was made for a local church and shows time changing our lives. I made it to show my own journey as a transgender woman and how we should accept growth and change.",
+      "chunk_indices": [
+        148
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "stained_glass_window_description",
+            "value": "large stained glass window in a church",
+            "field_type": "string",
+            "why_changed": "added description of shared image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "8ec95d5d-995e-4c25-9492-eb3dff435a2d"
+          },
+          "store_location": {
+            "version_id": "8ec95d5d-995e-4c25-9492-eb3dff435a2d",
+            "topic": "Caroline",
+            "field": "stained_glass_window_description",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "stained_glass_window_intent",
+            "value": "made for a local church, shows time changing our lives, personal journey as a transgender woman, encouraging acceptance of growth and change",
+            "field_type": "string",
+            "why_changed": "added intent of the artwork",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "a64d3a5a-39e1-4c20-a82b-4dbb27c9fae3"
+          },
+          "store_location": {
+            "version_id": "a64d3a5a-39e1-4c20-a82b-4dbb27c9fae3",
+            "topic": "Caroline",
+            "field": "stained_glass_window_intent",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "reaction_to_stained_glass",
+            "value": "Wow, Caroline! All those colors are incredible and the story it tells is so inspiring.",
+            "field_type": "string",
+            "why_changed": "added reaction to Caroline's stained glass image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "c278e918-63a1-48a4-b946-319b7af535c4"
+          },
+          "store_location": {
+            "version_id": "c278e918-63a1-48a4-b946-319b7af535c4",
+            "topic": "Melanie",
+            "field": "reaction_to_stained_glass",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "shared_image_description",
+            "value": "photo of a door with a stained glass window and a coat rack",
+            "field_type": "string",
+            "why_changed": "added description of Melanie's shared image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "8e2c1060-fd1f-4d7a-8eb7-adfa1b23ffb3"
+          },
+          "store_location": {
+            "version_id": "8e2c1060-fd1f-4d7a-8eb7-adfa1b23ffb3",
+            "topic": "Melanie",
+            "field": "shared_image_description",
+            "history_position": 3,
+            "history_len": 22,
+            "is_current": false
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D12:1",
+      "locomo_text": "Caroline: Hey Mel! How're ya doin'? Recently, I had a not-so-great experience on a hike. I ran into a group of religious conservatives who said something that really upset me. It made me think how much work we still have to do for LGBTQ rights. It's been so helpful to have people around me who accept and support me, so I know I'll be ok!",
+      "chunk_indices": [
+        119
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "hike_experience",
+            "value": "Had a not-so-great hike where I ran into a group of religious conservatives who said something upsetting.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "ccb3d227-9fd1-4c1a-936e-8c25b0d0887e"
+          },
+          "store_location": {
+            "version_id": "ccb3d227-9fd1-4c1a-936e-8c25b0d0887e",
+            "topic": "Caroline",
+            "field": "hike_experience",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "encounter_with_conservatives",
+            "value": "Encountered a group of religious conservatives during the hike who said something that upset me.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "bb6df0b8-e7b0-4551-8887-fc638d175343"
+          },
+          "store_location": {
+            "version_id": "bb6df0b8-e7b0-4551-8887-fc638d175343",
+            "topic": "Caroline",
+            "field": "encounter_with_conservatives",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "lgbtq_rights_reflection",
+            "value": "The experience made me think about how much work still needs to be done for LGBTQ rights.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "569e1f0c-841f-4743-b34b-732dd36c1348"
+          },
+          "store_location": {
+            "version_id": "569e1f0c-841f-4743-b34b-732dd36c1348",
+            "topic": "Caroline",
+            "field": "lgbtq_rights_reflection",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "support_network",
+            "value": "I’m grateful for the people around me who accept and support me, knowing I’ll be okay.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "013c8ba0-c2af-43bd-a0d3-0a1e584c4d87"
+          },
+          "store_location": {
+            "version_id": "013c8ba0-c2af-43bd-a0d3-0a1e584c4d87",
+            "topic": "Caroline",
+            "field": "support_network",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "hike_sympathy",
+            "value": "Sorry to hear about the upsetting hike experience with the religious conservatives.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "e1ff59aa-d69f-4dbc-bd57-73e18719024b"
+          },
+          "store_location": {
+            "version_id": "e1ff59aa-d69f-4dbc-bd57-73e18719024b",
+            "topic": "Melanie",
+            "field": "hike_sympathy",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "support_statement",
+            "value": "Strong support really helps, and I’m glad you have people around you who accept and support you.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "0b157bf7-1d79-412b-8079-ce8758cf2e98"
+          },
+          "store_location": {
+            "version_id": "0b157bf7-1d79-412b-8079-ce8758cf2e98",
+            "topic": "Melanie",
+            "field": "support_statement",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "pottery_project_completed",
+            "value": "Finished another pottery project and offered to share a picture.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "bb3257f3-056a-4b10-bf1c-88fe59057209"
+          },
+          "store_location": {
+            "version_id": "bb3257f3-056a-4b10-bf1c-88fe59057209",
+            "topic": "Melanie",
+            "field": "pottery_project_completed",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)"
+  ]
+}

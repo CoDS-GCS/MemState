@@ -1,0 +1,92 @@
+{
+  "index": 140,
+  "id": "conv0_q140",
+  "category": 4,
+  "question": "What did the posters at the poetry reading say?",
+  "gold": "\"Trans Lives Matter\"",
+  "prediction": "I don’t have the exact wording of the posters. They were described as “amazing,” full of pride and strength, in an electric, supportive atmosphere that inspired a transgender‑flag drawing.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer never includes the phrase “Trans Lives Matter” or a clear paraphrase of it, providing only vague descriptions without any correct item from the gold answer.",
+  "gold_processed": "\"Trans Lives Matter\"",
+  "evidence": [
+    {
+      "dia_id": "D17:19",
+      "locomo_text": "Caroline: It was a transgender poetry reading where transgender people shared their stories through poetry. It was extra special 'cause it was a safe place for self-expression and it was really empowering to hear others share and celebrate their identities.",
+      "chunk_indices": [
+        190
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "poetry_reading_impression",
+            "value": "It was a transgender poetry reading where transgender people shared their stories through poetry. It was extra special because it was a safe place for self-expression and really empowering to hear others share and celebrate their identities."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "5ad5d3d6-ce63-447b-a1c7-affb64b1ef1c"
+          },
+          "store_location": {
+            "version_id": "5ad5d3d6-ce63-447b-a1c7-affb64b1ef1c",
+            "topic": "Caroline",
+            "field": "poetry_reading_impression",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "poetry_reading_question",
+            "value": "What was the event like?"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "74fc179c-95e5-4b90-b5b4-3ca356ad1fca"
+          },
+          "store_location": {
+            "version_id": "74fc179c-95e5-4b90-b5b4-3ca356ad1fca",
+            "topic": "Melanie",
+            "field": "poetry_reading_question",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "current"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "current"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic_schema(detail=current)",
+    "get_topic_schema(detail=current)"
+  ]
+}

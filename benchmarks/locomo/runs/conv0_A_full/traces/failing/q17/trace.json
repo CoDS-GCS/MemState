@@ -1,0 +1,99 @@
+{
+  "index": 17,
+  "id": "conv0_q17",
+  "category": 2,
+  "question": "When is Caroline going to the transgender conference?",
+  "gold": "July 2023",
+  "prediction": "She said she’s going this month. With your reference date, that means October 2023—but I don’t have the exact day.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer gives October 2023, which does not match the gold answer of July 2023 and is far outside the allowed date tolerance.",
+  "gold_processed": "July 2023",
+  "evidence": [
+    {
+      "dia_id": "D5:13",
+      "locomo_text": "Caroline: Thanks Mel! I'm going to a transgender conference this month. I'm so excited to meet other people in the community and learn more about advocacy. It's gonna be great!",
+      "chunk_indices": [
+        45
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "upcoming_conference",
+            "value": "Attending a transgender conference this month, excited to meet community and learn advocacy."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "96a66b67-dba6-4e73-9d47-297d30939587"
+          },
+          "store_location": {
+            "version_id": "96a66b67-dba6-4e73-9d47-297d30939587",
+            "topic": "Caroline",
+            "field": "upcoming_conference",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "conference_support",
+            "value": "Wished Caroline a great time at the transgender conference and encouraged learning and fun."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7460b5a5-c1bc-4ea9-bb5c-15a7ef3fff5a"
+          },
+          "store_location": {
+            "version_id": "7460b5a5-c1bc-4ea9-bb5c-15a7ef3fff5a",
+            "topic": "Melanie",
+            "field": "conference_support",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "upcoming_conference"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "lgbtq_conference_experience"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(upcoming_conference)"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "index": 54,
+  "id": "conv0_q54",
+  "category": 2,
+  "question": "When did Caroline draw a self-portrait?",
+  "gold": "The week before 23 August 2023",
+  "prediction": "I don’t know when she drew it—I only have that she made a self‑portrait painting.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The response gives no time frame for when the self-portrait was drawn, failing to match 'the week before 23 August 2023.'",
+  "gold_processed": "The week before 23 August 2023",
+  "evidence": [
+    {
+      "dia_id": "D13:11",
+      "locomo_text": "Caroline: Painting's great for expressing myself. I love creating art! Here's a recent self-portrait I made last week.",
+      "chunk_indices": [
+        135
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "painting_comment",
+            "value": "Painting's great for expressing myself. I love creating art!",
+            "field_type": "string"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7ba41bf7-3407-4369-85c8-6e3cc2658bc8"
+          },
+          "store_location": {
+            "version_id": "7ba41bf7-3407-4369-85c8-6e3cc2658bc8",
+            "topic": "Caroline",
+            "field": "painting_comment",
+            "history_position": 4,
+            "history_len": 10,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "painting_title",
+            "value": "self-portrait",
+            "field_type": "string"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "eeec6f42-9b9f-407f-942f-08228fde91fa"
+          },
+          "store_location": {
+            "version_id": "eeec6f42-9b9f-407f-942f-08228fde91fa",
+            "topic": "Caroline",
+            "field": "painting_title",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "image_description",
+            "value": "self-portrait painting vibrant colors. The image shows a woman with a blue face.",
+            "field_type": "string"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "2f5012c0-f629-4542-8a98-b760bdf44df1"
+          },
+          "store_location": {
+            "version_id": "2f5012c0-f629-4542-8a98-b760bdf44df1",
+            "topic": "Caroline",
+            "field": "image_description",
+            "history_position": 4,
+            "history_len": 11,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "painting_response",
+            "value": "Caroline, that's great! The blue's really powerful, huh? How'd you feel while painting it?",
+            "field_type": "string"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "964ac865-370a-4397-97cd-9e1997413e5e"
+          },
+          "store_location": {
+            "version_id": "964ac865-370a-4397-97cd-9e1997413e5e",
+            "topic": "Melanie",
+            "field": "painting_response",
+            "history_position": 2,
+            "history_len": 4,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "drawing_description"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "new_painting_description"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "painting_and_drawing"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)"
+  ]
+}

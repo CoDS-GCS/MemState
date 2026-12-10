@@ -1,0 +1,115 @@
+{
+  "index": 121,
+  "id": "conv0_q121",
+  "category": 4,
+  "question": "Who performed at the concert at Melanie's daughter's birthday?",
+  "gold": "Matt Patterson",
+  "prediction": "I don’t know—the performer isn’t named. Do you remember who it was?",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer does not provide the correct performer, Matt Patterson, and instead claims the performer isn’t named.",
+  "gold_processed": "Matt Patterson",
+  "evidence": [
+    {
+      "dia_id": "D11:3",
+      "locomo_text": "Melanie: Thanks, Caroline! It was Matt Patterson, he is so talented! His voice and songs were amazing. What's up with you? Anything interesting going on?",
+      "chunk_indices": [
+        111
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "pride_parade_experience",
+            "value": "Attended a pride parade last Friday; felt proud and reminded of the importance of standing up for equality."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "395e08a1-c569-4fe1-82c8-d8137a70fd32"
+          },
+          "store_location": {
+            "version_id": "395e08a1-c569-4fe1-82c8-d8137a70fd32",
+            "topic": "Caroline",
+            "field": "pride_parade_experience",
+            "history_position": 1,
+            "history_len": 7,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "concert_experience",
+            "value": "Attended Matt Patterson's concert; his voice and songs were amazing."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "0f45b05f-2f27-4a59-88b4-f7a1ab377368"
+          },
+          "store_location": {
+            "version_id": "0f45b05f-2f27-4a59-88b4-f7a1ab377368",
+            "topic": "Melanie",
+            "field": "concert_experience",
+            "history_position": 2,
+            "history_len": 3,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "birthday_concert"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "concert_experience"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "concert_planning_discussion"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(concert_experience)",
+    "get_topic(all fields)"
+  ]
+}

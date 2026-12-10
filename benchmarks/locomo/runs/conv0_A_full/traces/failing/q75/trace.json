@@ -1,0 +1,138 @@
+{
+  "index": 75,
+  "id": "conv0_q75",
+  "category": 1,
+  "question": "How many children does Melanie have?",
+  "gold": 3,
+  "prediction": "Two.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer states two children, but the gold answer is three, so there is no overlap.",
+  "gold_processed": "3",
+  "evidence": [
+    {
+      "dia_id": "D18:1",
+      "locomo_text": "Melanie: Hey Caroline, that roadtrip this past weekend was insane! We were all freaked when my son got into an accident. We were so lucky he was okay. It was a real scary experience. Thankfully it's over now. What's been up since we last talked?",
+      "chunk_indices": [
+        194
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "roadtrip_accident",
+            "value": "Went on a roadtrip last weekend; son was in a car accident but is okay.",
+            "field_type": "string",
+            "why_changed": "Added recent event",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "9ef42314-c94d-4926-9265-43f22b0b2e15"
+          },
+          "store_location": {
+            "version_id": "9ef42314-c94d-4926-9265-43f22b0b2e15",
+            "topic": "Melanie",
+            "field": "roadtrip_accident",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "response_to_melanie_accident",
+            "value": "Sorry to hear about the accident—so glad your son is okay.",
+            "field_type": "string",
+            "why_changed": "Added empathy for recent event",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "6943cc24-f710-4719-a63c-ce0dd5c91e2b"
+          },
+          "store_location": {
+            "version_id": "6943cc24-f710-4719-a63c-ce0dd5c91e2b",
+            "topic": "Caroline",
+            "field": "response_to_melanie_accident",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D18:7",
+      "locomo_text": "Melanie: Thanks! They were scared but we reassured them and explained their brother would be OK. They're tough kids.",
+      "chunk_indices": [
+        197
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "kids_resilience",
+            "value": "Kids are amazingly resilient in tough situations. They have an amazing ability to bounce back.",
+            "field_type": "string"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "656d44d3-ffda-4089-a816-18f4e245d66b"
+          },
+          "store_location": {
+            "version_id": "656d44d3-ffda-4089-a816-18f4e245d66b",
+            "topic": "Caroline",
+            "field": "kids_resilience",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "kids_resilience",
+            "value": "Kids were scared but we reassured them and explained their brother would be OK. They're tough kids.",
+            "field_type": "string"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "56598b79-7b20-44a0-8b62-9f094fc6e0ae"
+          },
+          "store_location": {
+            "version_id": "56598b79-7b20-44a0-8b62-9f094fc6e0ae",
+            "topic": "Melanie",
+            "field": "kids_resilience",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

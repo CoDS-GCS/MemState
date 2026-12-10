@@ -1,0 +1,129 @@
+{
+  "index": 44,
+  "id": "conv0_q44",
+  "category": 2,
+  "question": "When is Melanie's daughter's birthday?",
+  "gold": "13 August",
+  "prediction": "I don’t know the exact date. I only know she celebrated her daughter’s birthday at a summer concert.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The answer does not state the date 13 August or any equivalent, providing no correct item from the gold answer.",
+  "gold_processed": "13 August",
+  "evidence": [
+    {
+      "dia_id": "D11:1",
+      "locomo_text": "Melanie: Hey Caroline! Last night was amazing! We celebrated my daughter's birthday with a concert surrounded by music, joy and the warm summer breeze. Seeing my kids' smiles was so awesome, and I'm so thankful for our special moments together.",
+      "chunk_indices": [
+        110
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "birthday_concert",
+            "value": "Celebrated my daughter's birthday with a concert, surrounded by music, joy and a warm summer breeze; saw my kids' smiles and felt thankful for the special moments.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "c07131ea-feda-422e-9853-f43f238b972f"
+          },
+          "store_location": {
+            "version_id": "c07131ea-feda-422e-9853-f43f238b972f",
+            "topic": "Melanie",
+            "field": "birthday_concert",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "advocacy_event_experience",
+            "value": "The advocacy event was a cool experience with lots of love and support, amazing!",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "4ff035fc-c773-4842-9f79-4f5ac54688d3"
+          },
+          "store_location": {
+            "version_id": "4ff035fc-c773-4842-9f79-4f5ac54688d3",
+            "topic": "Caroline",
+            "field": "advocacy_event_experience",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_update_topic",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "summary": "Supportive friend and mother who celebrated her daughter's birthday with a concert and cherishes family moments."
+          },
+          "result": {
+            "ok": true,
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+          },
+          "store_location": null
+        },
+        {
+          "tool": "memory_update_topic",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "summary": "Speaker who gave a school talk about her transgender journey, advocates for LGBTQ rights, and reflects on cool advocacy events."
+          },
+          "result": {
+            "ok": true,
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757"
+          },
+          "store_location": null
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "current"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)",
+    "get_topic_schema(detail=current)"
+  ]
+}

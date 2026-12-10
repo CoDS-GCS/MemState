@@ -1,0 +1,120 @@
+{
+  "index": 62,
+  "id": "conv0_q62",
+  "category": 2,
+  "question": "When did Melanie go to the park?",
+  "gold": "27 August 2023",
+  "prediction": "21 October 2023. I don’t have a specific time—just that it was the day before.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated date (21 October 2023) does not match the gold date (27 August 2023) and is well outside the 14-day tolerance, so no correct items are present.",
+  "gold_processed": "27 August 2023",
+  "evidence": [
+    {
+      "dia_id": "D15:2",
+      "locomo_text": "Melanie: Hey Caroline! Since we last spoke, I took my kids to a park yesterday. They had fun exploring and playing. It was nice seeing them have a good time outdoors. Time flies, huh? What's new with you?",
+      "chunk_indices": [
+        157
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "park_visit",
+            "value": "Took kids to a park yesterday; they had fun exploring and playing outdoors.",
+            "field_type": "string",
+            "provenance": "llm",
+            "why_changed": "Added recent activity from conversation"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "8f444f1b-375d-4bfe-b29c-c04ae0d10b3e"
+          },
+          "store_location": {
+            "version_id": "8f444f1b-375d-4bfe-b29c-c04ae0d10b3e",
+            "topic": "Melanie",
+            "field": "park_visit",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "image_description",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": "Photo of a playground with a climbing net and a slide where kids are climbing and sliding.",
+            "why_changed": "Added description of shared image"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "13ee9b64-0113-4798-b1eb-6b2f490a08c8"
+          },
+          "store_location": {
+            "version_id": "13ee9b64-0113-4798-b1eb-6b2f490a08c8",
+            "topic": "Melanie",
+            "field": "image_description",
+            "history_position": 1,
+            "history_len": 5,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "has_kids",
+            "field_type": "bool",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": true,
+            "why_changed": "Recorded that Melanie has children"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "a8f16deb-c7f8-42ad-8d73-b923fd2d52d5"
+          },
+          "store_location": {
+            "version_id": "a8f16deb-c7f8-42ad-8d73-b923fd2d52d5",
+            "topic": "Melanie",
+            "field": "has_kids",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "park_visit"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(park_visit)"
+  ]
+}

@@ -190,9 +190,109 @@ def main():
     lines.append(f"| **TOTAL** | {tot[0]} | {tot[1]} | {tot[2]} | {tot[3]} | {sum(tot)} |")
 
     (TR / "failures.md").write_text("\n".join(lines))
-    # print table for the report
+
+    # ---------- per-failing-question tree: trace.json + trace.md + index README ----------
+    fdir = TR / "failing"
+    fdir.mkdir(exist_ok=True)
+    CAT_LABEL = {1: "multi-hop", 2: "temporal", 3: "open-domain", 4: "single-hop"}
+    for e in wrong:
+        lab = propose_label(e)
+        qd = fdir / f"q{e['index']}"
+        qd.mkdir(exist_ok=True)
+        (qd / "trace.json").write_text(json.dumps(e, indent=2, default=str, ensure_ascii=False))
+        (qd / "trace.md").write_text(_render_trace_md(e, lab, CAT_LABEL))
+
+    idx = ["# Failing questions — conv0_A_full (52 WRONG of 152)\n",
+           "Each row links to a plain-language `trace.md` (what the answer agent saw and the "
+           "PROPOSED reason it failed under MemState) and `trace.json` (the recorded pipeline for "
+           "that question). **All labels are PROPOSED — need manual verification.**\n",
+           "## Proposed label × category\n",
+           "| label | cat1 | cat2 | cat3 | cat4 | total |", "|---|---|---|---|---|---|"]
+    for lab in labels:
+        row = [table[lab].get(c, 0) for c in cats]
+        idx.append(f"| {lab} | {row[0]} | {row[1]} | {row[2]} | {row[3]} | {sum(row)} |")
+    tot2 = [sum(table[lab].get(c, 0) for lab in labels) for c in cats]
+    idx.append(f"| **TOTAL** | {tot2[0]} | {tot2[1]} | {tot2[2]} | {tot2[3]} | {sum(tot2)} |")
+    idx.append("\n## Questions\n")
+    idx.append("| q | category | question | proposed reason | read_evidence | trace |")
+    idx.append("|---|---|---|---|---|---|")
+    for e in sorted(wrong, key=lambda x: (x["category"], x["index"])):
+        lab = propose_label(e)
+        q = e["question"].replace("|", "\\|")
+        idx.append(f"| q{e['index']} | {e['category']} {CAT_LABEL[e['category']]} | {q} | {lab} | "
+                   f"{e['read_evidence_field']} | [trace.md](q{e['index']}/trace.md) · "
+                   f"[trace.json](q{e['index']}/trace.json) |")
+    (fdir / "README.md").write_text("\n".join(idx))
+
     print("\n".join(lines[-(len(labels) + 6):]))
+    print(f"\nWrote {len(wrong)} per-question traces under traces/failing/ + index README.md")
     return {lab: dict(table[lab]) for lab in labels}
+
+
+_WHY_UNDER_MEMSTATE = {
+    "stored without the date":
+        "MemState stored the fact but no explicit date on it. Field revisions carry `valid_from` = "
+        "the ingestion wall-clock (2026-12-08…), never the conversation date, so a temporal question "
+        "cannot be grounded from the store — the date was dropped at ingest.",
+    "hidden by a newer value in the same field":
+        "A later ingest chunk appended to the SAME `field_name`, so the evidence value is now an older "
+        "revision in that field's history. The answer agent reads the current (newest) value, so the "
+        "evidence value is shadowed.",
+    "stored but not read by the agent":
+        "The evidence fact is in the store, but the answer agent's read tools never opened that "
+        "topic+field, so it answered without ever seeing it — a retrieval miss, not a storage miss.",
+    "read but answered wrongly":
+        "The answer agent DID read the evidence field, but the generated answer still diverged from the "
+        "gold — a generation/aggregation failure, not storage or retrieval.",
+    "never stored":
+        "No `memory_append_field` write for this evidence ended up in the final store, so the fact was "
+        "never available to answer from.",
+    "judge disagreement":
+        "The gold text appears in the prediction, yet the judge labelled it WRONG — a likely judging "
+        "artifact rather than a pipeline failure.",
+    "stored with wrong value":
+        "The evidence field exists as the current value but its content differs from the gold fact "
+        "(extraction captured something else).",
+}
+
+
+def _render_trace_md(e, lab, cat_label):
+    L = [f"# q{e['index']} — {e['question']}",
+         "",
+         f"- **category:** {e['category']} ({cat_label[e['category']]})",
+         f"- **gold:** `{e['gold']}`",
+         f"- **prediction:** `{e['prediction']}`",
+         f"- **verdict:** {e['verdict']}",
+         f"- **judge reasoning (recorded):** {e['judge_reasoning']}",
+         "",
+         "## 1. Evidence → chunk → what MemState ingested",
+         ""]
+    for ed in e["evidence"]:
+        L.append(f"- **{ed['dia_id']}** (chunk {ed['chunk_indices']}): “{ed['locomo_text']}”")
+        appends = [w for w in ed["ingest_writes_on_chunk"] if w["tool"] == "memory_append_field"]
+        if not appends:
+            L.append("    - ingest writes on this chunk: "
+                     + (", ".join(w["tool"] for w in ed["ingest_writes_on_chunk"]) or "none"))
+        for w in appends:
+            loc = w.get("store_location") or {}
+            a = w["args"]
+            where = (f"→ **{loc['topic']}.{loc['field']}** h[{loc['history_position']}]/{loc['history_len']}"
+                     f" ({'current' if loc.get('is_current') else 'older revision'})"
+                     if "topic" in loc else f"→ {loc.get('found', 'NOT RECORDED')}")
+            L.append(f"    - append `{a.get('field_name')}` = \"{str(a.get('value'))[:120]}\" {where}")
+    L += ["", "## 2. What the answer agent did", "",
+          f"- reference date + question sent (recorded): `{e.get('question')}`",
+          f"- tool calls in order: {[c['tool'] for c in e['answer_tool_calls']]}",
+          f"- **read_evidence_field:** {e['read_evidence_field']} "
+          f"{e['read_evidence_how'] if e['read_evidence_how'] else ''}",
+          f"- final answer: `{e['prediction']}`",
+          "", "## 3. PROPOSED reason it failed under MemState", "",
+          f"**{lab}** — *proposed, needs manual verification.*", "",
+          _WHY_UNDER_MEMSTATE.get(lab, ""), "",
+          "_Every statement above is from recorded run fields (results.jsonl, judged.jsonl, "
+          "evidence_map.json, memory_dump.json) or the LoCoMo turn text keyed by the recorded dia_id. "
+          "See `trace.json` for the full recorded pipeline._"]
+    return "\n".join(L)
 
 
 def _label_evidence(lab, e, loc_str):

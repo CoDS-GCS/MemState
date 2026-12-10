@@ -1,0 +1,129 @@
+{
+  "index": 28,
+  "id": "conv0_q28",
+  "category": 2,
+  "question": "When did Caroline go to the adoption meeting?",
+  "gold": "The friday before 15 July 2023",
+  "prediction": "On October 20, 2023—two days before the reference date.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated date (October 20, 2023) does not match the gold date (the Friday before 15 July 2023) and is not within the 14-day tolerance.",
+  "gold_processed": "The friday before 15 July 2023",
+  "evidence": [
+    {
+      "dia_id": "D8:9",
+      "locomo_text": "Caroline: That photo is stunning! So glad you bonded over our love of nature. Last Friday I went to a council meeting for adoption. It was inspiring and emotional - so many people wanted to create loving homes for children in need. It made me even more determined to adopt.",
+      "chunk_indices": [
+        73
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "activity",
+            "value": "Attended council meeting for adoption; felt inspired and determined to adopt."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "9d3f221e-e17b-4b60-9ef9-f226b1dbdfb9"
+          },
+          "store_location": {
+            "version_id": "9d3f221e-e17b-4b60-9ef9-f226b1dbdfb9",
+            "topic": "Caroline",
+            "field": "activity",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "photo_comment",
+            "value": "The photo is stunning and reflects a shared love of nature."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "b7fad9e9-421d-4629-b2ff-4091ed35eb97"
+          },
+          "store_location": {
+            "version_id": "b7fad9e9-421d-4629-b2ff-4091ed35eb97",
+            "topic": "Caroline",
+            "field": "photo_comment",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "response",
+            "value": "Wow, Caroline, way to go! Your future fam will get a kick out of having you."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "053506ad-c0ff-447b-8e5b-817435dca476"
+          },
+          "store_location": {
+            "version_id": "053506ad-c0ff-447b-8e5b-817435dca476",
+            "topic": "Melanie",
+            "field": "response",
+            "history_position": 2,
+            "history_len": 10,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "flower_image_description",
+            "value": "Blue vase with a bouquet of sunflowers and roses"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "8457f2b5-aef6-41d4-afea-e91586f51e59"
+          },
+          "store_location": {
+            "version_id": "8457f2b5-aef6-41d4-afea-e91586f51e59",
+            "topic": "Melanie",
+            "field": "flower_image_description",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "adoption_interview_date"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

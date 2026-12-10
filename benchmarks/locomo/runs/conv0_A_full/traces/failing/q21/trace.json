@@ -1,0 +1,176 @@
+{
+  "index": 21,
+  "id": "conv0_q21",
+  "category": 2,
+  "question": "When did Caroline have a picnic?",
+  "gold": "The week before 6 July 2023",
+  "prediction": "Last week—between Oct 15 and Oct 21, 2023. I don’t have the exact day.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated date range (Oct 15–21, 2023) does not match or fall within 14 days of the gold answer (the week before 6 July 2023), so there is no overlap.",
+  "gold_processed": "The week before 6 July 2023",
+  "evidence": [
+    {
+      "dia_id": "D6:11",
+      "locomo_text": "Caroline: Wow, that's great! It sure shows how important friendship and compassion are. It's made me appreciate how lucky I am to have my friends and family helping with my transition. They make all the difference. We even had a picnic last week!",
+      "chunk_indices": [
+        52
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "statement",
+            "value": "Wow, that's great! It sure shows how important friendship and compassion are. It's made me appreciate how lucky I am to have my friends and family helping with my transition. They make all the difference. We even had a picnic last week!",
+            "field_type": "string",
+            "why_changed": "Added transcript statement from Caroline",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "992fd34a-50a0-4f00-af9e-a7d989f23edd"
+          },
+          "store_location": {
+            "version_id": "992fd34a-50a0-4f00-af9e-a7d989f23edd",
+            "topic": "Caroline",
+            "field": "statement",
+            "history_position": 20,
+            "history_len": 27,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "image_description",
+            "value": "Group of women sitting on a blanket in a park, captured in a photo Caroline shared.",
+            "field_type": "string",
+            "why_changed": "Described shared image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "93e52626-76d5-4b59-83b1-b646e22a2dd5"
+          },
+          "store_location": {
+            "version_id": "93e52626-76d5-4b59-83b1-b646e22a2dd5",
+            "topic": "Caroline",
+            "field": "image_description",
+            "history_position": 8,
+            "history_len": 11,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "picnic",
+            "value": "Caroline and friends had a picnic last week, enjoying the park together.",
+            "field_type": "string",
+            "why_changed": "Recorded picnic event",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "42b5dbba-7eeb-4b4c-acf2-c97209ef84c0"
+          },
+          "store_location": {
+            "version_id": "42b5dbba-7eeb-4b4c-acf2-c97209ef84c0",
+            "topic": "Caroline",
+            "field": "picnic",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "statement",
+            "value": "That's a gorgeous photo, Caroline! Wow, the love around you is awesome.",
+            "field_type": "string",
+            "why_changed": "Added transcript statement from Melanie",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "2e547682-a4c6-4eed-b31b-ee2d61f801ad"
+          },
+          "store_location": {
+            "version_id": "2e547682-a4c6-4eed-b31b-ee2d61f801ad",
+            "topic": "Melanie",
+            "field": "statement",
+            "history_position": 17,
+            "history_len": 23,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "question",
+            "value": "How have your friends and family been helping you out with your transition?",
+            "field_type": "string",
+            "why_changed": "Recorded Melanie's question from transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "283fdf23-0fd0-4906-9ab5-e1e7b018c632"
+          },
+          "store_location": {
+            "version_id": "283fdf23-0fd0-4906-9ab5-e1e7b018c632",
+            "topic": "Melanie",
+            "field": "question",
+            "history_position": 11,
+            "history_len": 20,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "picnic",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "conversation_timestamp",
+        "with_history": true
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(picnic)"
+  ]
+}
