@@ -1,0 +1,43 @@
+# MemState LongMemEval-S harness config. Keys are read from .env by name (key_env); never stored here.
+
+dataset_path: /shared_mnt/loubna/mem0/experiments/data/longmemeval_s_cleaned.json   # LongMemEval-S (cleaned)
+question_ids_file: /shared_mnt/loubna/mem0/experiments/prep/lme_C_sessiondate_oss120b_60q/question_ids.txt
+runs_dir: benchmarks/longmemeval/runs
+
+# Ingestion shaping (mode A, same as LoCoMo)
+lines_per_chunk: 2
+intent_turns: 8
+ingest_max_tool_rounds: 32
+answer_max_tool_rounds: 32
+
+# Selection
+max_questions: null        # null => all 60
+
+# Guards
+topic_count_fail_at: 500
+cap_ratio_stop: 0.20       # stop if a question hits the tool-round cap on >20% of its chunks
+max_consecutive_errors: 5
+budget_usd: 1000000        # PLACEHOLDER — set at go; cost guard stops the run when exceeded
+
+# Parallelism
+workers: 4                 # worker processes, each handling a disjoint shard of questions
+
+ingest:
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-oss-120b
+  key_env: GROQ_API_KEY
+
+answer:
+  base_url: https://api.openai.com/v1
+  model: gpt-5-2025-08-07   # same pin as LoCoMo conv0_A_full
+  key_env: OPENAI_API_KEY
+
+judge:
+  base_url: https://api.openai.com/v1
+  model: gpt-5              # matches Mem0 LME judge model string
+  key_env: OPENAI_API_KEY
+
+# USD per 1M tokens, for answer/judge cost estimates (OpenAI returns no cost field)
+pricing:
+  gpt-5-2025-08-07: {input: 1.25, output: 10.0}
+  gpt-5: {input: 1.25, output: 10.0}
