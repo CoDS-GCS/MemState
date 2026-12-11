@@ -1,0 +1,97 @@
+{
+  "index": 0,
+  "id": "conv0_q0",
+  "category": 2,
+  "question": "When did Caroline go to the LGBTQ support group?",
+  "gold": "7 May 2023",
+  "prediction": "October 21, 2023.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated date (October 21, 2023) does not match the gold date (May 7, 2023) and is not within the 14-day tolerance window.",
+  "gold_processed": "7 May 2023",
+  "evidence": [
+    {
+      "dia_id": "D1:3",
+      "locomo_text": "Caroline: I went to a LGBTQ support group yesterday and it was so powerful.",
+      "chunk_indices": [
+        1
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "support_group_experience",
+            "value": "Went to a LGBTQ support group yesterday; found it powerful.",
+            "field_type": "string",
+            "why_changed": "Added conversation fact",
+            "provenance": "user"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f6198cfa-4490-4189-bfd0-26c422a52fb6"
+          },
+          "store_location": {
+            "version_id": "f6198cfa-4490-4189-bfd0-26c422a52fb6",
+            "topic": "Caroline",
+            "field": "support_group_experience",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "response",
+            "value": "Wow, that's cool, Caroline! What happened that was so awesome? Did you hear any inspiring stories?",
+            "field_type": "string",
+            "why_changed": "Added conversation fact",
+            "provenance": "user"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "c8fe078b-8749-4d95-83a1-e5e871115828"
+          },
+          "store_location": {
+            "version_id": "c8fe078b-8749-4d95-83a1-e5e871115828",
+            "topic": "Melanie",
+            "field": "response",
+            "history_position": 8,
+            "history_len": 10,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "support_group_experience"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(support_group_experience)"
+  ]
+}

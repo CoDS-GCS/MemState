@@ -1,0 +1,91 @@
+{
+  "index": 116,
+  "id": "conv0_q116",
+  "category": 4,
+  "question": "What inspired Caroline's painting for the art show?",
+  "gold": "visiting an LGBTQ center and wanting to capture unity and strength",
+  "prediction": "A beach sunset she saw about a week earlier—around August 18, 2023.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer cites a beach sunset, which does not match the gold answer about visiting an LGBTQ center and capturing unity and strength.",
+  "gold_processed": "visiting an LGBTQ center and wanting to capture unity and strength",
+  "evidence": [
+    {
+      "dia_id": "D9:16",
+      "locomo_text": "Caroline: Thanks, Melanie! I painted this after I visited a LGBTQ center. I wanted to capture everyone's unity and strength.",
+      "chunk_indices": [
+        96
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "painting_comment",
+            "value": "I painted this after visiting an LGBTQ center, aiming to capture everyone's unity and strength.",
+            "field_type": "string",
+            "why_changed": "added inspiration detail"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "5a7e6d11-d15e-44d8-8aee-52ec3d16cafd"
+          },
+          "store_location": {
+            "version_id": "5a7e6d11-d15e-44d8-8aee-52ec3d16cafd",
+            "topic": "Caroline",
+            "field": "painting_comment",
+            "history_position": 7,
+            "history_len": 10,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "caroline_praise",
+            "value": "Melanie exclaimed that Caroline's painting is awesome, the colors vivid, and the piece looks unified, then asked what inspired it.",
+            "field_type": "string",
+            "why_changed": "added new praise about painting"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "b7314f96-db27-4c0c-b3e6-000a4bbb9e33"
+          },
+          "store_location": {
+            "version_id": "b7314f96-db27-4c0c-b3e6-000a4bbb9e33",
+            "topic": "Melanie",
+            "field": "caroline_praise",
+            "history_position": 3,
+            "history_len": 6,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {},
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field_history",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "painting_inspiration"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

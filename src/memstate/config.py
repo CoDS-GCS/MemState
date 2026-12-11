@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     # Groq (https://console.groq.com) — also load GROQ_API_KEY from .env / process env (no MEMSTATE_ prefix).
     groq_api_key: str | None = None
     groq_model: str = "openai/gpt-oss-20b"
+    # Base URL for the Groq OpenAI-compatible chat API (override to point at OpenRouter, OpenAI, etc.).
+    # The chat endpoint is this value + "/chat/completions". Whisper transcription is unaffected.
+    groq_base_url: str = "https://api.groq.com/openai/v1"
     # Groq Whisper (speech-to-text for UI mic); same GROQ_API_KEY as chat.
     groq_whisper_model: str = "whisper-large-v3-turbo"
     # LLM chat: how many dialogue turns (user + optional assistant each) to send for intent/context.

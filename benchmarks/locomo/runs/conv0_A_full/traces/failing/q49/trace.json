@@ -1,0 +1,113 @@
+{
+  "index": 49,
+  "id": "conv0_q49",
+  "category": 2,
+  "question": "When did Caroline and Melanie go to a pride fesetival together?",
+  "gold": 2022,
+  "prediction": "I don’t know of a time when Caroline and Melanie went to a pride festival together. Caroline mentioned going to one on Friday, Oct 20, 2023 (relative to your reference date) and also “last year” with friends, but not with Melanie.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The gold answer is 2022, but the generated answer denies any such event and does not mention 2022, providing no correct item.",
+  "gold_processed": "2022",
+  "evidence": [
+    {
+      "dia_id": "D12:15",
+      "locomo_text": "Caroline: I'm always here for you, Mel! We had a blast last year at the Pride fest. Those supportive friends definitely make everything worth it!",
+      "chunk_indices": [
+        126
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "pride_parade_experience",
+            "value": "Had a blast last year at the Pride fest with supportive friends, making everything worth it.",
+            "field_type": "string",
+            "why_changed": "Added reflection from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "4cc1d23b-272a-4bfe-bc3d-a1012e0d471d"
+          },
+          "store_location": {
+            "version_id": "4cc1d23b-272a-4bfe-bc3d-a1012e0d471d",
+            "topic": "Caroline",
+            "field": "pride_parade_experience",
+            "history_position": 0,
+            "history_len": 7,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "summer_plans",
+            "value": "Wants to do a family outing this summer.",
+            "field_type": "string",
+            "why_changed": "Added suggestion from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "bf57da01-4db1-485c-bddb-53aa6bfa1b66"
+          },
+          "store_location": {
+            "version_id": "bf57da01-4db1-485c-bddb-53aa6bfa1b66",
+            "topic": "Melanie",
+            "field": "summer_plans",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "pride_parade"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "pride_parade_experience"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(pride_parade_experience)"
+  ]
+}

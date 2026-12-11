@@ -1,0 +1,102 @@
+{
+  "index": 58,
+  "id": "conv0_q58",
+  "category": 2,
+  "question": "When did Melanie make a plate in pottery class?",
+  "gold": "24 August 2023",
+  "prediction": "I don’t see any mention of her making a plate. She said she made a bowl in class “yesterday,” which—relative to 9:55 am on 22 Oct 2023—would be 21 October 2023.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer cites making a bowl on 21 Oct 2023 and denies a plate, which does not match the gold answer’s plate on 24 Aug 2023.",
+  "gold_processed": "24 August 2023",
+  "evidence": [
+    {
+      "dia_id": "D14:4",
+      "locomo_text": "Melanie: Yeah, I made it in pottery class yesterday. I love it! Pottery's so relaxing and creative. Have you tried it yet?",
+      "chunk_indices": [
+        140
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "statement",
+            "value": "Thanks, Melanie! That plate is awesome! Did you make it?",
+            "field_type": "string",
+            "why_changed": "Added utterance from conversation transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "6c61a22f-fa0a-4854-a99f-ac5d7fb975ea"
+          },
+          "store_location": {
+            "version_id": "6c61a22f-fa0a-4854-a99f-ac5d7fb975ea",
+            "topic": "Caroline",
+            "field": "statement",
+            "history_position": 10,
+            "history_len": 27,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "statement",
+            "value": "Yeah, I made it in pottery class yesterday. I love it! Pottery's so relaxing and creative. Have you tried it yet?",
+            "field_type": "string",
+            "why_changed": "Added utterance from conversation transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "92529e5b-bdbd-4df8-a046-17f59a3aaa38"
+          },
+          "store_location": {
+            "version_id": "92529e5b-bdbd-4df8-a046-17f59a3aaa38",
+            "topic": "Melanie",
+            "field": "statement",
+            "history_position": 8,
+            "history_len": 23,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {},
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)"
+  ]
+}

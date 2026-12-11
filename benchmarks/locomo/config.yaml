@@ -1,0 +1,41 @@
+# MemState LoCoMo baseline harness — full conv-0 configuration.
+# Keys are NEVER stored here: they are read from .env by name (key_env).
+
+data_path: /shared_mnt/loubna/caura/experiments/harness/locomo/data/locomo10.json
+conv_idx: 0
+runs_dir: benchmarks/locomo/runs
+
+# Ingestion shaping
+feeding_mode: A          # A: 2 lines/chunk, no history | B: whole session | C: A + rolling history
+lines_per_chunk: 2       # modes A and C
+intent_turns: 8          # mode C history clip (turns)
+ingest_max_tool_rounds: 32
+answer_max_tool_rounds: 32
+
+# Selection (null/absent => all)
+sessions: null           # e.g. [1, 2] to restrict ingest
+categories: [1, 2, 3, 4] # LoCoMo scored categories (expect 152 for conv 0)
+evidence_sessions: null  # e.g. [1, 2]: only questions whose evidence is in those sessions
+max_questions: null      # cap number of questions
+question_ids: null       # explicit indices into the filtered question list
+
+# Guards / probes
+topic_count_fail_at: 500
+query_probe_top_k: 200
+run_reasoner: false
+
+ingest:
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-oss-120b
+  key_env: GROQ_API_KEY
+
+answer:
+  base_url: https://api.openai.com/v1
+  model: gpt-5-2025-08-07
+  key_env: OPENAI_API_KEY
+
+# USD per 1M tokens, used to estimate answer cost (provider returns no cost for OpenAI).
+pricing:
+  gpt-5-2025-08-07:
+    input: 1.25
+    output: 10.0

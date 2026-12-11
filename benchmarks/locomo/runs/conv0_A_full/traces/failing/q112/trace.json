@@ -1,0 +1,176 @@
+{
+  "index": 112,
+  "id": "conv0_q112",
+  "category": 4,
+  "question": "What did Mel and her kids paint in their latest project in July 2023?",
+  "gold": "a sunset with a palm tree",
+  "prediction": "They painted a sunflower.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer ('a sunflower') does not match the gold answer ('a sunset with a palm tree'), so there is no overlap.",
+  "gold_processed": "a sunset with a palm tree",
+  "evidence": [
+    {
+      "dia_id": "D8:6",
+      "locomo_text": "Melanie: We love painting together lately, especially nature-inspired ones. Here's our latest work from last weekend.",
+      "chunk_indices": [
+        71
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "question",
+            "value": "What other creative projects do you do with the kids, besides pottery?",
+            "why_changed": "New question from Caroline about creative activities",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "16d13a27-bf03-4e75-a16d-8e6ce42b2d34"
+          },
+          "store_location": {
+            "version_id": "16d13a27-bf03-4e75-a16d-8e6ce42b2d34",
+            "topic": "Caroline",
+            "field": "question",
+            "history_position": 1,
+            "history_len": 3,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "painting",
+            "value": "Nature-inspired painting of vibrant flowers and sunset sky with a palm tree, created last weekend.",
+            "why_changed": "Melanie shared recent painting activity",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "68022c5d-cf95-4165-8027-1ecdcee79099"
+          },
+          "store_location": {
+            "version_id": "68022c5d-cf95-4165-8027-1ecdcee79099",
+            "topic": "Melanie",
+            "field": "painting",
+            "history_position": 1,
+            "history_len": 3,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "session_10_2023_07_20",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "painting_collaboration",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "recent_painting_subject",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "painting_activity",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "session_7_2023_07_12",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "shared_painting_description",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "horse_painting_description",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "painting_image_description",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "flower_image_description",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "current"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic_schema(detail=current)"
+  ]
+}

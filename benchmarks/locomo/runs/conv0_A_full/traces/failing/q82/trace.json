@@ -1,0 +1,100 @@
+{
+  "index": 82,
+  "id": "conv0_q82",
+  "category": 4,
+  "question": "What did the charity race raise awareness for?",
+  "gold": "mental health",
+  "prediction": "I don’t know—can you remind me which charity race you mean or where it took place? With a bit more context, I can check.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer provides no specific cause and does not mention mental health, so it contains none of the gold items.",
+  "gold_processed": "mental health",
+  "evidence": [
+    {
+      "dia_id": "D2:2",
+      "locomo_text": "Caroline: That charity race sounds great, Mel! Making a difference & raising awareness for mental health is super rewarding - I'm really proud of you for taking part!",
+      "chunk_indices": [
+        9
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "activity",
+            "value": "Ran a charity race for mental health last Saturday – rewarding and reflective",
+            "field_type": "string",
+            "why_changed": "Added new activity from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "139fd053-1f0a-457f-a9e0-0329f88529a2"
+          },
+          "store_location": {
+            "version_id": "139fd053-1f0a-457f-a9e0-0329f88529a2",
+            "topic": "Melanie",
+            "field": "activity",
+            "history_position": 2,
+            "history_len": 4,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "encouragement",
+            "value": "That charity race sounds great, Mel! Making a difference & raising awareness for mental health is super rewarding - I'm really proud of you for taking part!",
+            "field_type": "string",
+            "why_changed": "Added encouragement from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "dc21ac0d-413c-42b6-9445-d7ac9c1f8854"
+          },
+          "store_location": {
+            "version_id": "dc21ac0d-413c-42b6-9445-d7ac9c1f8854",
+            "topic": "Caroline",
+            "field": "encouragement",
+            "history_position": 2,
+            "history_len": 3,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_graph_snapshot",
+      "args": {},
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

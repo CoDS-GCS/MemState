@@ -1,0 +1,72 @@
+{
+  "stage": "ingest",
+  "feeding_mode": "A",
+  "sessions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "last_session_date": "9:55 am on 22 October, 2023",
+  "n_chunks": 214,
+  "store_counts": {
+    "topics": 2,
+    "fields": 298,
+    "field_history_entries": 601,
+    "duplicate_field_values": 1,
+    "duplicate_detail": [
+      {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field": "horseback_riding_memory",
+        "count": 2
+      }
+    ],
+    "userish_topics": [],
+    "field_values_containing_dates": 13
+  },
+  "topic_count": 2,
+  "topic_count_fail_at": 500,
+  "topic_count_ok": true,
+  "ingest_tool_census": {
+    "memory_append_field": 601,
+    "memory_get_topic_schema": 388,
+    "memory_list_topics": 225,
+    "memory_get_field": 76,
+    "memory_create_topic": 6,
+    "memory_update_topic": 5,
+    "memory_delete_topic": 4,
+    "memory_topics_schema_page": 2,
+    "memory_get_topic": 2,
+    "memory_add_relationship": 1
+  },
+  "usage_totals": {
+    "llm_calls": 1487,
+    "prompt_tokens": 14103822,
+    "completion_tokens": 268277,
+    "total_tokens": 14372099,
+    "reasoning_tokens": 136750,
+    "upstream_cost_usd": 1.070735,
+    "providers": [
+      "AkashML",
+      "Amazon Bedrock",
+      "BaseTen",
+      "Crusoe",
+      "Together"
+    ]
+  }
+}

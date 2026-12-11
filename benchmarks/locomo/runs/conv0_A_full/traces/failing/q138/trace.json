@@ -1,0 +1,181 @@
+{
+  "index": 138,
+  "id": "conv0_q138",
+  "category": 4,
+  "question": "What kind of painting did Caroline share with Melanie on October 13, 2023?",
+  "gold": "An abstract painting with blue streaks on a wall.",
+  "prediction": "A drawing of the transgender flag.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer describes a drawing of a transgender flag, not an abstract painting with blue streaks on a wall.",
+  "gold_processed": "An abstract painting with blue streaks on a wall.",
+  "evidence": [
+    {
+      "dia_id": "D17:14",
+      "locomo_text": "Melanie: Thanks, Caroline! I painted it because it was calming. I've done an abstract painting too, take a look! I love how art lets us get our emotions out.",
+      "chunk_indices": [
+        187
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "abstract_art_experience",
+            "value": "Trying abstract art, finds it freeing and a cool form of self-expression.",
+            "field_type": "string",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "d3192b18-76df-45b4-b78b-08ad7af7baf9"
+          },
+          "store_location": {
+            "version_id": "d3192b18-76df-45b4-b78b-08ad7af7baf9",
+            "topic": "Caroline",
+            "field": "abstract_art_experience",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "question_about_painting_reason",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "value": "What made you paint it?"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "b9c7b8bc-cd60-429d-a370-6b8c30c399eb"
+          },
+          "store_location": {
+            "version_id": "b9c7b8bc-cd60-429d-a370-6b8c30c399eb",
+            "topic": "Caroline",
+            "field": "question_about_painting_reason",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "painting_reason",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": "I painted it because it was calming."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "396d91dd-cddf-4d2c-9821-48ab2dbafc54"
+          },
+          "store_location": {
+            "version_id": "396d91dd-cddf-4d2c-9821-48ab2dbafc54",
+            "topic": "Melanie",
+            "field": "painting_reason",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "abstract_painting_comment",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": "I have an abstract painting too; I love how art lets us get our emotions out."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "a39bca1a-ae80-4126-9c77-fb033a79e082"
+          },
+          "store_location": {
+            "version_id": "a39bca1a-ae80-4126-9c77-fb033a79e082",
+            "topic": "Melanie",
+            "field": "abstract_painting_comment",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "transcript_2023_10_13_10_31"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "shared_image_description",
+        "with_history": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "painting_image_description",
+        "with_history": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "shared_painting_description",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "transcript_2023_10_13_10_31",
+        "with_history": false
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

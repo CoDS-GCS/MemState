@@ -1,0 +1,36 @@
+data_path: /shared_mnt/loubna/caura/experiments/harness/locomo/data/locomo10.json
+conv_idx: 0
+runs_dir: benchmarks/locomo/runs
+feeding_mode: B
+lines_per_chunk: 2
+intent_turns: 8
+ingest_max_tool_rounds: 32
+answer_max_tool_rounds: 32
+sessions:
+- 1
+- 2
+categories:
+- 1
+- 2
+- 3
+- 4
+evidence_sessions:
+- 1
+- 2
+max_questions: 5
+question_ids: null
+topic_count_fail_at: 500
+query_probe_top_k: 200
+run_reasoner: false
+ingest:
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-oss-120b
+  key_env: GROQ_API_KEY
+answer:
+  base_url: https://api.openai.com/v1
+  model: gpt-5-2025-08-07
+  key_env: OPENAI_API_KEY
+pricing:
+  gpt-5-2025-08-07:
+    input: 1.25
+    output: 10.0

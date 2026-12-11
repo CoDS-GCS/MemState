@@ -1,0 +1,121 @@
+{
+  "index": 36,
+  "id": "conv0_q36",
+  "category": 2,
+  "question": "When did Caroline join a mentorship program?",
+  "gold": "The weekend before 17 July 2023",
+  "prediction": "The prior weekend—around October 14–15, 2023.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer gives a date in mid-October 2023, which does not match or fall within tolerance of the gold answer’s “weekend before 17 July 2023.”",
+  "gold_processed": "The weekend before 17 July 2023",
+  "evidence": [
+    {
+      "dia_id": "D9:2",
+      "locomo_text": "Caroline: Hey Melanie! That sounds great! Last weekend I joined a mentorship program for LGBTQ youth - it's really rewarding to help the community.",
+      "chunk_indices": [
+        89
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "mentorship_program",
+            "value": "Joined a mentorship program for LGBTQ youth last weekend; found it rewarding to help the community.",
+            "field_type": "string",
+            "why_changed": "Added recent activity",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "03733062-185a-4d28-8f24-c998687c82b8"
+          },
+          "store_location": {
+            "version_id": "03733062-185a-4d28-8f24-c998687c82b8",
+            "topic": "Caroline",
+            "field": "mentorship_program",
+            "history_position": 2,
+            "history_len": 3,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "weekend_activity",
+            "value": "Had a quiet weekend after camping with family two weekends ago; hung out with the kids.",
+            "field_type": "string",
+            "why_changed": "Added recent weekend detail",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "ebfeca72-0411-44f0-92e7-ab474fa00de6"
+          },
+          "store_location": {
+            "version_id": "ebfeca72-0411-44f0-92e7-ab474fa00de6",
+            "topic": "Melanie",
+            "field": "weekend_activity",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "camping_with_family",
+            "value": true,
+            "field_type": "bool",
+            "why_changed": "Detail about weekend activity",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "05c2bca9-1037-462b-9d31-6559b601cca6"
+          },
+          "store_location": {
+            "version_id": "05c2bca9-1037-462b-9d31-6559b601cca6",
+            "topic": "Melanie",
+            "field": "camping_with_family",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "mentorship_program",
+        "with_history": true
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(mentorship_program)"
+  ]
+}

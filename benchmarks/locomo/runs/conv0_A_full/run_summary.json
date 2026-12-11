@@ -1,0 +1,272 @@
+{
+  "run_id": "conv0_A_full",
+  "feeding_mode": "A",
+  "reference_date": "9:55 am on 22 October, 2023",
+  "questions_total": 152,
+  "questions_per_category": {
+    "1": 32,
+    "2": 37,
+    "3": 13,
+    "4": 70
+  },
+  "topics": 2,
+  "fields": {
+    "real_facts": 233,
+    "chatter": 65,
+    "fields_total": 298,
+    "field_history_entries": 601,
+    "relationships": 1,
+    "per_topic": [
+      {
+        "title": "Caroline",
+        "facts": 128,
+        "chatter": 29,
+        "fields": 157,
+        "history_entries": 299
+      },
+      {
+        "title": "Melanie",
+        "facts": 105,
+        "chatter": 36,
+        "fields": 141,
+        "history_entries": 302
+      }
+    ]
+  },
+  "ingest": {
+    "chunks": 214,
+    "tool_census": {
+      "memory_append_field": 601,
+      "memory_get_topic_schema": 388,
+      "memory_list_topics": 225,
+      "memory_get_field": 76,
+      "memory_create_topic": 6,
+      "memory_update_topic": 5,
+      "memory_delete_topic": 4,
+      "memory_topics_schema_page": 2,
+      "memory_get_topic": 2,
+      "memory_add_relationship": 1
+    },
+    "tokens": {
+      "llm_calls": 1487,
+      "prompt_tokens": 14103822,
+      "completion_tokens": 268277,
+      "total_tokens": 14372099,
+      "reasoning_tokens": 136750,
+      "upstream_cost_usd": 1.070735,
+      "providers": [
+        "AkashML",
+        "Amazon Bedrock",
+        "BaseTen",
+        "Crusoe",
+        "Together"
+      ]
+    },
+    "time": "0h41m41s",
+    "time_seconds": 2501.5,
+    "hit_tool_round_cap": 0,
+    "cost_usd_openrouter": 1.070735
+  },
+  "answer": {
+    "model": "gpt-5-2025-08-07",
+    "tool_census": {
+      "memory_get_field": 345,
+      "memory_get_topic_schema": 185,
+      "memory_list_topics": 152,
+      "memory_get_topic": 42,
+      "memory_get_field_history": 20,
+      "memory_graph_snapshot": 2
+    },
+    "tokens": {
+      "llm_calls": 898,
+      "prompt_tokens": 8933486,
+      "completion_tokens": 426232,
+      "total_tokens": 9359718,
+      "reasoning_tokens": 383872,
+      "upstream_cost_usd": null,
+      "providers": []
+    },
+    "time": "1h46m50s",
+    "time_seconds": 6410.4,
+    "hit_tool_round_cap": 0,
+    "cost_estimate_usd": {
+      "input_usd": 11.1669,
+      "output_usd": 4.2623,
+      "total_usd": 15.4292
+    }
+  },
+  "total_time": "2h28m31s",
+  "total_cost_usd_est": 16.4999,
+  "v1_query_probe_nonempty": 0,
+  "versions": {
+    "git_head": "598cfad2137ecda6a58f3a5c60035d69dd668cbf",
+    "git_branch": "benchmarks",
+    "git_remotes": "cods\tgit@github.com:CoDS-GCS/MemStateBench.git (fetch)\ncods\tgit@github.com:CoDS-GCS/MemStateBench.git (push)\nme\tgit@github.com:g-loubna/MemState.git (fetch)\nme\tgit@github.com:g-loubna/MemState.git (push)\nupstream\tgit@github.com:CoDS-GCS/MemState.git (fetch)\nupstream\tgit@github.com:CoDS-GCS/MemState.git (push)",
+    "upstream_fork_note": "repo uploaded as snapshot (commits are 'Add files via upload' / README edits); upstream remote = CoDS-GCS/MemState; exact fork-base commit not in local history",
+    "pyproject_version": "0.1.0",
+    "python": "3.13.3",
+    "kuzu": "0.11.3",
+    "fastembed": "0.9.1"
+  },
+  "answer_timing": {
+    "note": "LLM time = total latency - measured DB/tool time (per-model-call latencies were not persisted; DB/tool time measured by replaying logged read-tool calls, no LLM).",
+    "n_questions": 152,
+    "db_copy_size": "4.5 MB data (memstate.kuzu) + 16 MB WAL = ~20.5 MB per per-question copy",
+    "per_question_db_copies_deleted_after_use": true,
+    "total_latency_s": {
+      "mean": 42.174,
+      "p50": 35.0145,
+      "p95": 87.1448,
+      "min": 9.949,
+      "max": 124.438
+    },
+    "tool_calls": {
+      "mean": 4.9079,
+      "p50": 4.0,
+      "p95": 11.0,
+      "min": 1,
+      "max": 14
+    },
+    "llm_calls": {
+      "mean": 5.9079,
+      "p50": 5.0,
+      "p95": 12.0,
+      "min": 2,
+      "max": 15
+    },
+    "llm_time_s": {
+      "mean": 42.1596,
+      "p50": 35.0008,
+      "p95": 87.1176,
+      "min": 9.944,
+      "max": 124.4123
+    },
+    "db_tool_time_s": {
+      "mean": 0.0144,
+      "p50": 0.0119,
+      "p95": 0.0311,
+      "min": 0.0005,
+      "max": 0.0626
+    },
+    "tokens": {
+      "mean": 61577.0921,
+      "p50": 43425.5,
+      "p95": 166487.0,
+      "min": 6893,
+      "max": 279269
+    }
+  },
+  "answer_token_breakdown": {
+    "note": "Per-round averages over all answer model-calls (rounds = usage.llm_calls). tiktoken o200k_base used for text counts (gpt-5 maps to o200k_base); these are APPROXIMATE because raw-text counts omit OpenAI message/tool-call formatting overhead.",
+    "n_questions": 152,
+    "total_rounds_all_questions": 898,
+    "fixed_text_tokens": {
+      "system_prompt": 1722,
+      "tool_schemas": 1376,
+      "fixed_total": 3098,
+      "n_tools": 7
+    },
+    "reconstructed_vs_recorded_prompt": {
+      "reconstructed_prompt_tokens_total": 9124568,
+      "recorded_prompt_tokens_total": 8933486,
+      "reconstruction_coverage_pct": 102.1,
+      "note": "coverage <100% is the formatting/overhead + tokenizer gap not captured by raw-text counts"
+    },
+    "per_round": [
+      {
+        "component": "PROMPT tokens / round (API)",
+        "value": 9948.2,
+        "unit": "tok",
+        "source": "results.jsonl usage.prompt_tokens / usage.llm_calls (summed)",
+        "recorded": "recorded",
+        "exactness": "exact"
+      },
+      {
+        "component": "  \u2022 fixed: system prompt",
+        "value": 1722,
+        "unit": "tok",
+        "source": "token_breakdown.fixed_text_tokens() on build_chat_system_prompt('query')",
+        "recorded": "calculated",
+        "exactness": "approx"
+      },
+      {
+        "component": "  \u2022 fixed: tool schemas",
+        "value": 1376,
+        "unit": "tok",
+        "source": "token_breakdown.fixed_text_tokens() on tools_for_intent_route('query') (7 tools, json.dumps)",
+        "recorded": "calculated",
+        "exactness": "approx"
+      },
+      {
+        "component": "  \u2022 question (resent each round)",
+        "value": 27.1,
+        "unit": "tok",
+        "source": "token_breakdown: tok(results.jsonl message_sent), per round",
+        "recorded": "calculated",
+        "exactness": "approx"
+      },
+      {
+        "component": "  \u2022 earlier tool-call msgs + results resent",
+        "value": 7035.9,
+        "unit": "tok",
+        "source": "token_breakdown: tok(results.jsonl tool_calls[].args/.result), cumulative per round",
+        "recorded": "calculated",
+        "exactness": "approx"
+      },
+      {
+        "component": "  \u2022 cached prompt tokens",
+        "value": null,
+        "unit": "tok",
+        "source": "usage.prompt_tokens_details.cached_tokens \u2014 NOT RECORDED (dropped by sum_usage)",
+        "recorded": "NOT RECORDED",
+        "exactness": ""
+      },
+      {
+        "component": "  \u2022 uncached prompt tokens",
+        "value": null,
+        "unit": "tok",
+        "source": "prompt_tokens - cached_tokens \u2014 NOT RECORDED (cached unknown)",
+        "recorded": "NOT RECORDED",
+        "exactness": ""
+      },
+      {
+        "component": "COMPLETION tokens / round (API)",
+        "value": 474.6,
+        "unit": "tok",
+        "source": "results.jsonl usage.completion_tokens / usage.llm_calls (summed)",
+        "recorded": "recorded",
+        "exactness": "exact"
+      },
+      {
+        "component": "  \u2022 reasoning tokens / round",
+        "value": 427.5,
+        "unit": "tok",
+        "source": "results.jsonl usage.reasoning_tokens / usage.llm_calls (summed)",
+        "recorded": "recorded",
+        "exactness": "exact"
+      },
+      {
+        "component": "  \u2022 visible output / round",
+        "value": 47.2,
+        "unit": "tok",
+        "source": "(usage.completion_tokens - usage.reasoning_tokens) / usage.llm_calls",
+        "recorded": "calculated",
+        "exactness": "exact-arith"
+      },
+      {
+        "component": "TOTAL tokens / round (API)",
+        "value": 10422.8,
+        "unit": "tok",
+        "source": "results.jsonl usage.total_tokens / usage.llm_calls (summed)",
+        "recorded": "recorded",
+        "exactness": "exact"
+      }
+    ],
+    "cached_prompt_tokens": "NOT RECORDED"
+  },
+  "answer_latency_split": {
+    "per_model_call_latency_this_run": "NOT RECORDED (only per-question total latency_s in results.jsonl; per-round latencies were computed in-memory by install_usage_hook but not persisted)",
+    "retrieval_vs_answer_split": "NOT AVAILABLE for this run (needs per-round latency)",
+    "added_for_future_runs": "harness.py now persists results.jsonl[].llm_rounds[].latency_s (round_records(); timestamps before/after each model call in install_usage_hook), so future runs can split retrieval time (rounds 1..n-1 latency + DB time) from answer time (last round latency). Not backfilled."
+  }
+}

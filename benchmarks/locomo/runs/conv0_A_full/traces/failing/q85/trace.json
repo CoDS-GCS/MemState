@@ -1,0 +1,114 @@
+{
+  "index": 85,
+  "id": "conv0_q85",
+  "category": 4,
+  "question": "What are Caroline's plans for the summer?",
+  "gold": "researching adoption agencies",
+  "prediction": "I don’t know—she hasn’t shared any summer plans.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer provides no matching item from the gold answer ('researching adoption agencies') and instead claims no plans are known.",
+  "gold_processed": "researching adoption agencies",
+  "evidence": [
+    {
+      "dia_id": "D2:8",
+      "locomo_text": "Caroline: Researching adoption agencies — it's been a dream to have a family and give a loving home to kids who need it.",
+      "chunk_indices": [
+        12
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "summer_plans",
+            "value": "Kids are excited about summer break; thinking about going camping next month.",
+            "field_type": "string",
+            "why_changed": "transcript entry",
+            "provenance": "user"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7d4f7356-66fa-44ea-8f9e-943cf3bc9271"
+          },
+          "store_location": {
+            "version_id": "7d4f7356-66fa-44ea-8f9e-943cf3bc9271",
+            "topic": "Melanie",
+            "field": "summer_plans",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "adoption_agency_research",
+            "value": "Researching adoption agencies; dreaming of having a family and giving a loving home to kids who need it.",
+            "field_type": "string",
+            "why_changed": "transcript entry",
+            "provenance": "user"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "edfdd08c-9963-484a-9e9c-214730547560"
+          },
+          "store_location": {
+            "version_id": "edfdd08c-9963-484a-9e9c-214730547560",
+            "topic": "Caroline",
+            "field": "adoption_agency_research",
+            "history_position": 2,
+            "history_len": 3,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "current"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "current"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic_schema(detail=current)",
+    "get_topic_schema(detail=current)"
+  ]
+}

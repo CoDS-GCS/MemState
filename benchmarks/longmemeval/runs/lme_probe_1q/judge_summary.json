@@ -1,0 +1,101 @@
+{
+  "run_id": "lme_probe_1q",
+  "judge_model": "gpt-5",
+  "judge_models_seen": [
+    "gpt-5-2025-08-07"
+  ],
+  "prompt_source": "Mem0 memory-benchmarks 59ce4ee LME judge (verbatim); prompts/judge_prompt.txt",
+  "overall": {
+    "memstate": {
+      "correct": 0,
+      "total": 1,
+      "accuracy": 0.0
+    },
+    "mem0_lme_C": {
+      "correct": 59,
+      "total": 60,
+      "accuracy": 98.33
+    }
+  },
+  "per_question_type": {
+    "knowledge-update": {
+      "memstate": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0.0
+      },
+      "mem0_lme_C": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "multi-session": {
+      "memstate": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "mem0_lme_C": {
+        "correct": 9,
+        "total": 10,
+        "accuracy": 90.0
+      }
+    },
+    "single-session-assistant": {
+      "memstate": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "mem0_lme_C": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "single-session-preference": {
+      "memstate": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "mem0_lme_C": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "single-session-user": {
+      "memstate": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "mem0_lme_C": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "temporal-reasoning": {
+      "memstate": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "mem0_lme_C": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    }
+  },
+  "abstention": {
+    "correct": 0,
+    "total": 0
+  },
+  "judge_tokens": {
+    "total": 1999
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "index": 67,
+  "id": "conv0_q67",
+  "category": 2,
+  "question": "When did Caroline go biking with friends?",
+  "gold": "The weekend before 13 September 2023",
+  "prediction": "She went biking last weekend. Relative to 9:55 am on Oct 22, 2023, that’s the weekend of Oct 14–15, 2023. I don’t have the exact day or time.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer gives Oct 14–15, 2023, which does not match the gold date (the weekend before Sep 13, 2023, i.e., Sep 9–10) and is outside the 14-day tolerance.",
+  "gold_processed": "The weekend before 13 September 2023",
+  "evidence": [
+    {
+      "dia_id": "D16:1",
+      "locomo_text": "Caroline: Hey Mel, long time no chat! I had a wicked day out with the gang last weekend - we went biking and saw some pretty cool stuff. It was so refreshing, and the pic I'm sending is just stunning, eh?",
+      "chunk_indices": [
+        171
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "recent_message",
+            "value": "Hey Mel, long time no chat! I had a wicked day out with the gang last weekend – we went biking and saw some pretty cool stuff. It was so refreshing.",
+            "field_type": "string",
+            "provenance": "llm",
+            "why_changed": "Added latest update from conversation"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "d18aab42-57a3-48b3-9e0e-9f478045b148"
+          },
+          "store_location": {
+            "version_id": "d18aab42-57a3-48b3-9e0e-9f478045b148",
+            "topic": "Caroline",
+            "field": "recent_message",
+            "history_position": 0,
+            "history_len": 3,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "weekend_activity",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "value": "Went biking with the gang last weekend, refreshing and fun.",
+            "why_changed": "Added weekend activity"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "817b0821-0216-4ebb-88f6-335d53efbe10"
+          },
+          "store_location": {
+            "version_id": "817b0821-0216-4ebb-88f6-335d53efbe10",
+            "topic": "Caroline",
+            "field": "weekend_activity",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "image_description",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "value": "Sunset lake photo showing a beach with a fence and a sunset.",
+            "why_changed": "Added new shared image description"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "afc5fc41-de12-4b24-ab87-9649f8a7835e"
+          },
+          "store_location": {
+            "version_id": "afc5fc41-de12-4b24-ab87-9649f8a7835e",
+            "topic": "Caroline",
+            "field": "image_description",
+            "history_position": 1,
+            "history_len": 11,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "recent_message",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": "Hey Caroline! We went camping with the kids a few weeks ago, exploring the forest and hiking. It was such a refreshing adventure.",
+            "why_changed": "Added latest update from conversation"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "52a3eda5-2d9a-445c-a92b-783411428cea"
+          },
+          "store_location": {
+            "version_id": "52a3eda5-2d9a-445c-a92b-783411428cea",
+            "topic": "Melanie",
+            "field": "recent_message",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "recent_camping_trip",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": "We camped with the kids a few weeks ago, exploring the forest and hiking.",
+            "why_changed": "Added recent camping trip detail"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "962ff523-e48e-47b0-bdd5-3d038b39c27d"
+          },
+          "store_location": {
+            "version_id": "962ff523-e48e-47b0-bdd5-3d038b39c27d",
+            "topic": "Melanie",
+            "field": "recent_camping_trip",
+            "history_position": 0,
+            "history_len": 3,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "field_name": "image_description",
+            "field_type": "string",
+            "provenance": "llm",
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "value": "Photo of a dirt road surrounded by trees with yellow leaves.",
+            "why_changed": "Added new shared image description"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7cd9fa52-45f1-46fd-9db3-42d80005fe35"
+          },
+          "store_location": {
+            "version_id": "7cd9fa52-45f1-46fd-9db3-42d80005fe35",
+            "topic": "Melanie",
+            "field": "image_description",
+            "history_position": 0,
+            "history_len": 5,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "weekend_activity"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(weekend_activity)"
+  ]
+}

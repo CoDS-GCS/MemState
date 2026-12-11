@@ -20,8 +20,25 @@ from memstate.llm.ollama_chat import _parse_tool_args
 from memstate.llm.tools_schema import DEFAULT_LLM_SYSTEM_PROMPT_FALLBACK, OLLAMA_TOOLS
 from memstate.llm.tool_runner import MemoryToolRunner
 
+# Default Groq chat endpoint; actual URL is derived from settings.groq_base_url at call time
+# (override via MEMSTATE_GROQ_BASE_URL to use OpenRouter, OpenAI, etc.). Kept as a module
+# constant for backward-compatible imports.
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MAX_TOOL_ROUNDS = 32
+
+
+def groq_chat_url() -> str:
+    """Chat/completions URL from settings.groq_base_url (+ '/chat/completions')."""
+    base = (get_settings().groq_base_url or "").strip().rstrip("/")
+    if not base:
+        return GROQ_CHAT_URL
+    return f"{base}/chat/completions"
+
+
+def model_is_gpt5(model: str) -> bool:
+    """GPT-5 models accept only their default temperature (1) and use max_completion_tokens."""
+    return "gpt-5" in (model or "").lower()
+
 
 # Long read timeout: large prompts + tool rounds can exceed Cloudflare/Groq limits anyway,
 # but a generous client timeout avoids local premature aborts on slow responses.
@@ -55,8 +72,9 @@ async def groq_post_chat_completions_with_retries(
     cap = max(1, int(settings.groq_rate_limit_max_retries))
     backoff_cap = float(settings.groq_rate_limit_backoff_cap_seconds)
     last: httpx.Response | None = None
+    url = groq_chat_url()
     for attempt in range(cap):
-        r = await client.post(GROQ_CHAT_URL, headers=headers, json=payload)
+        r = await client.post(url, headers=headers, json=payload)
         last = r
         if r.status_code == 200:
             return r.json()
@@ -89,11 +107,13 @@ async def _groq_completion_post(
     max_rate = max(1, int(settings.groq_rate_limit_max_retries))
     backoff_cap = float(settings.groq_rate_limit_backoff_cap_seconds)
     parse_fixes = 0
+    url = groq_chat_url()
+    is_gpt5 = model_is_gpt5(str(payload.get("model") or ""))
 
     while True:
         r: httpx.Response | None = None
         for _ in range(max_rate):
-            r = await client.post(GROQ_CHAT_URL, headers=headers, json=payload)
+            r = await client.post(url, headers=headers, json=payload)
             if r.status_code == 200:
                 return r.json()
             if groq_response_is_rate_limited(r):
@@ -113,7 +133,11 @@ async def _groq_completion_post(
                 raise
             code = (err_body.get("error") or {}).get("code")
             if code == "output_parse_failed" and parse_fixes < 2:
-                payload["temperature"] = 0
+                # GPT-5 rejects an explicit temperature; only set it for other models.
+                if is_gpt5:
+                    payload.pop("temperature", None)
+                else:
+                    payload["temperature"] = 0
                 payload["tool_choice"] = "required"
                 parse_fixes += 1
                 continue
@@ -156,9 +180,11 @@ async def run_groq_chat(
                 "messages": full,
                 "tools": tool_defs,
                 "tool_choice": "auto",
-                "temperature": 0.2,
                 "parallel_tool_calls": False,
             }
+            # GPT-5 accepts only its default temperature (1); other models use 0.2.
+            if not model_is_gpt5(model):
+                payload["temperature"] = 0.2
 
             data = await _groq_completion_post(
                 client,

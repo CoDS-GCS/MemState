@@ -1,0 +1,153 @@
+{
+  "index": 133,
+  "id": "conv0_q133",
+  "category": 4,
+  "question": "What precautionary sign did Melanie see at the café?",
+  "gold": "A sign stating that someone is not being able to leave",
+  "prediction": "I don’t know the exact wording—just that it was a serious-looking precautionary notice posted on the café door, and she said it was only a precaution.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer only vaguely mentions a precautionary notice and does not include the key content that the sign stated someone is not able to leave, so there is no overlap with the gold answer item.",
+  "gold_processed": "A sign stating that someone is not being able to leave",
+  "evidence": [
+    {
+      "dia_id": "D16:16",
+      "locomo_text": "Melanie: Caroline, it's got to be tough dealing with those changes. Glad you've found people who uplift and accept you! Here's to a good time at the café last weekend - they even had thoughtful signs like this! It brings me so much happiness.",
+      "chunk_indices": [
+        178
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "personal_reflection",
+            "value": "She feels much happier being around those who accept and love her; relationships feel more genuine after changes, with supportive close friends and some who couldn't handle it.",
+            "field_type": "string",
+            "why_changed": "Added reflection from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7373cfab-37cd-4f41-9fed-880f2e6b8df4"
+          },
+          "store_location": {
+            "version_id": "7373cfab-37cd-4f41-9fed-880f2e6b8df4",
+            "topic": "Caroline",
+            "field": "personal_reflection",
+            "history_position": 2,
+            "history_len": 4,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "response_to_caroline",
+            "value": "She acknowledges it's tough, glad Caroline found uplifting people, and mentions the happy café experience with thoughtful signs.",
+            "field_type": "string",
+            "why_changed": "Added response to Caroline's reflection",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "b637f9a2-b90d-437d-a6fc-d5d6a8727a58"
+          },
+          "store_location": {
+            "version_id": "b637f9a2-b90d-437d-a6fc-d5d6a8727a58",
+            "topic": "Melanie",
+            "field": "response_to_caroline",
+            "history_position": 1,
+            "history_len": 6,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "shared_image_description",
+            "value": "Photo of a sign posted on a door stating that someone is not being able to leave.",
+            "field_type": "string",
+            "why_changed": "Recorded image description shared in conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "58a6bef9-3c0a-46f7-ae58-f442ffef2449"
+          },
+          "store_location": {
+            "version_id": "58a6bef9-3c0a-46f7-ae58-f442ffef2449",
+            "topic": "Melanie",
+            "field": "shared_image_description",
+            "history_position": 1,
+            "history_len": 22,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field_history",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "response_to_caroline"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "sign_concern"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field_history",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "shared_image_description"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)",
+    "memory_get_field_history(response_to_caroline)",
+    "memory_get_field_history(shared_image_description)"
+  ]
+}

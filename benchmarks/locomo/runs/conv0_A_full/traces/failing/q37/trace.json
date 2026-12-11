@@ -1,0 +1,47 @@
+{
+  "index": 37,
+  "id": "conv0_q37",
+  "category": 1,
+  "question": "What did Melanie paint recently?",
+  "gold": "sunset",
+  "prediction": "A sunflower.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer mentions a sunflower, which does not match the gold answer of a sunset and shares no overlapping item.",
+  "gold_processed": "sunset",
+  "evidence": [
+    {
+      "dia_id": "D8:6; D9:17",
+      "locomo_text": null,
+      "chunk_indices": [],
+      "ingest_writes_on_chunk": []
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "recent_painting_subject",
+        "with_history": true
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

@@ -1,0 +1,244 @@
+{
+  "index": 65,
+  "id": "conv0_q65",
+  "category": 1,
+  "question": "What are some changes Caroline has faced during her transition journey?",
+  "gold": "Changes to her body, losing unsupportive friends",
+  "prediction": "As of Oct 22, 2023, here are key changes and challenges Caroline describes in her transition:\n\n- She began her transition around 2020.\n- Acceptance was hard—both the transition itself and being accepted by others.\n- She struggled with mental health, and support made a big difference.\n- She leaned on a strong support network (friends, family, mentors) and attended an LGBTQ+ support group.\n- Creating art became a crucial way to understand and accept herself.\n- She’s faced upsetting encounters with hostile conservatives while out hiking.\n- She’s grown into community care—volunteering at an LGBTQ+ youth center—and wants to “pay forward” the support she received.\n- She feels encouraged by progress in LGBTQ rights but believes there’s still more to do.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer does not mention bodily changes or losing unsupportive friends, so none of the gold items appear.",
+  "gold_processed": "Changes to her body, losing unsupportive friends",
+  "evidence": [
+    {
+      "dia_id": "D16:15",
+      "locomo_text": "Caroline: Thanks, Melanie. It's definitely changed them. Some close friends kept supporting me, but a few weren't able to handle it. It wasn't easy, but I'm much happier being around those who accept and love me. Now my relationships feel more genuine.",
+      "chunk_indices": [
+        178
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "personal_reflection",
+            "value": "She feels much happier being around those who accept and love her; relationships feel more genuine after changes, with supportive close friends and some who couldn't handle it.",
+            "field_type": "string",
+            "why_changed": "Added reflection from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "7373cfab-37cd-4f41-9fed-880f2e6b8df4"
+          },
+          "store_location": {
+            "version_id": "7373cfab-37cd-4f41-9fed-880f2e6b8df4",
+            "topic": "Caroline",
+            "field": "personal_reflection",
+            "history_position": 2,
+            "history_len": 4,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "response_to_caroline",
+            "value": "She acknowledges it's tough, glad Caroline found uplifting people, and mentions the happy café experience with thoughtful signs.",
+            "field_type": "string",
+            "why_changed": "Added response to Caroline's reflection",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "b637f9a2-b90d-437d-a6fc-d5d6a8727a58"
+          },
+          "store_location": {
+            "version_id": "b637f9a2-b90d-437d-a6fc-d5d6a8727a58",
+            "topic": "Melanie",
+            "field": "response_to_caroline",
+            "history_position": 1,
+            "history_len": 6,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "shared_image_description",
+            "value": "Photo of a sign posted on a door stating that someone is not being able to leave.",
+            "field_type": "string",
+            "why_changed": "Recorded image description shared in conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "58a6bef9-3c0a-46f7-ae58-f442ffef2449"
+          },
+          "store_location": {
+            "version_id": "58a6bef9-3c0a-46f7-ae58-f442ffef2449",
+            "topic": "Melanie",
+            "field": "shared_image_description",
+            "history_position": 1,
+            "history_len": 22,
+            "is_current": false
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D11:14",
+      "locomo_text": "Caroline: Art's allowed me to explore my transition and my changing body. It's been a great way to work through stuff I'm going through. I love that it teaches me to accept the beauty of imperfections.",
+      "chunk_indices": [
+        116
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "art_self_discovery",
+            "value": "Art's allowed me to explore my transition and my changing body. It's been a great way to work through stuff I'm going through. I love that it teaches me to accept the beauty of imperfections.",
+            "field_type": "string",
+            "why_changed": "Added new insight about how art supports self-discovery and acceptance."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "d4050bea-4b83-4dd5-9f07-063fd85f9dfe"
+          },
+          "store_location": {
+            "version_id": "d4050bea-4b83-4dd5-9f07-063fd85f9dfe",
+            "topic": "Caroline",
+            "field": "art_self_discovery",
+            "history_position": 2,
+            "history_len": 3,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "praise_and_question_about_art",
+            "value": "Wow, Caroline, that's gorgeous! I love the self-acceptance and love theme. How does art help you with your self-discovery and acceptance journey?",
+            "field_type": "string",
+            "why_changed": "Recorded Melanie's praise and question about art's role in self-discovery."
+          },
+          "result": {
+            "ok": true,
+            "version_id": "44c257f8-3f55-4049-a5b3-5cafe713616a"
+          },
+          "store_location": {
+            "version_id": "44c257f8-3f55-4049-a5b3-5cafe713616a",
+            "topic": "Melanie",
+            "field": "praise_and_question_about_art",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "transition_reflection",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "transition_start",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "mental_health_struggle",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "art_during_transition",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "support_group_experience",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "encounter_with_conservatives",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "lgbtq_progress_reflection",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "support_network",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "lgbtq_youth_center_volunteering",
+        "with_history": true
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "no",
+  "read_evidence_how": []
+}

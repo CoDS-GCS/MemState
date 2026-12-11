@@ -1,0 +1,90 @@
+{
+  "index": 53,
+  "id": "conv0_q53",
+  "category": 2,
+  "question": "When did Caroline apply to adoption agencies?",
+  "gold": "The week of 23 August 2023",
+  "prediction": "I don’t have an exact application date. I only know Caroline had an adoption interview on Oct 20, 2023, so she must have applied before then—at least two days before your reference time (9:55 am on Oct 22, 2023).",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer does not mention the week of 23 August 2023 (or a date within the tolerance), instead inferring an October timeframe, so it contains no correct item from the gold answer.",
+  "gold_processed": "The week of 23 August 2023",
+  "evidence": [
+    {
+      "dia_id": "D13:1",
+      "locomo_text": "Caroline: Hi Melanie! Hope you're doing good. Guess what I did this week? I took the first step towards becoming a mom - I applied to adoption agencies! It's a big decision, but I think I'm ready to give all my love to a child. I got lots of help from this adoption advice/assistance group I attended. It was great!",
+      "chunk_indices": [
+        130
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "adoption_application",
+            "value": "Applied to adoption agencies as the first step toward becoming a mom",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "2dca1def-93d7-4049-a367-174991ddd30b"
+          },
+          "store_location": {
+            "version_id": "2dca1def-93d7-4049-a367-174991ddd30b",
+            "topic": "Caroline",
+            "field": "adoption_application",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "adoption_application"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "adoption_agency_research"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "adoption_interview_date"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(adoption_application)"
+  ]
+}

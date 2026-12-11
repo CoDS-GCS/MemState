@@ -1,0 +1,141 @@
+{
+  "index": 41,
+  "id": "conv0_q41",
+  "category": 2,
+  "question": "When did Caroline join a new activist group?",
+  "gold": "The Tuesday before 20 July 2023",
+  "prediction": "Tuesday, October 17, 2023.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated date (Tuesday, October 17, 2023) does not match or fall within 14 days of the gold date (the Tuesday before July 20, 2023, i.e., July 18, 2023).",
+  "gold_processed": "The Tuesday before 20 July 2023",
+  "evidence": [
+    {
+      "dia_id": "D10:3",
+      "locomo_text": "Caroline: Hey Mel! A lot's happened since we last chatted - I just joined a new LGBTQ activist group last Tues. I'm meeting so many cool people who are as passionate as I am about rights and community support. I'm giving my voice and making a real difference, plus it's fulfilling in so many ways. It's just great, you know?",
+      "chunk_indices": [
+        99
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "joined_activist_group",
+            "value": "Joined a new LGBTQ activist group",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "5a245eda-31b9-4147-aed7-06a8bc57e5ae"
+          },
+          "store_location": {
+            "version_id": "5a245eda-31b9-4147-aed7-06a8bc57e5ae",
+            "topic": "Caroline",
+            "field": "joined_activist_group",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "joined_activist_group_date",
+            "value": "last Tuesday",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "6fe8f45b-f6da-453d-a6a4-da4167e31100"
+          },
+          "store_location": {
+            "version_id": "6fe8f45b-f6da-453d-a6a4-da4167e31100",
+            "topic": "Caroline",
+            "field": "joined_activist_group_date",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "activist_group_experience",
+            "value": "Meeting many cool people who are passionate about rights and community support; giving my voice, making a real difference, and feeling fulfilled",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "4c17c767-2a98-4741-8ce1-b04cafd52a89"
+          },
+          "store_location": {
+            "version_id": "4c17c767-2a98-4741-8ce1-b04cafd52a89",
+            "topic": "Caroline",
+            "field": "activist_group_experience",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "supportive_response",
+            "value": "Glad to hear you found a great group where you can have impact; encourages you to speak your truth and stand up for what's right, and asks for more details about the group.",
+            "field_type": "string",
+            "why_changed": "Added from recent conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "2c6e5085-1320-40b3-91a4-5dfc846124c9"
+          },
+          "store_location": {
+            "version_id": "2c6e5085-1320-40b3-91a4-5dfc846124c9",
+            "topic": "Melanie",
+            "field": "supportive_response",
+            "history_position": 2,
+            "history_len": 3,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {},
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "field_name": "joined_activist_group_date"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(joined_activist_group_date)"
+  ]
+}

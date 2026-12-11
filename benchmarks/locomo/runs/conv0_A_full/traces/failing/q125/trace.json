@@ -1,0 +1,219 @@
+{
+  "index": 125,
+  "id": "conv0_q125",
+  "category": 4,
+  "question": "Where did Oliver hide his bone once?",
+  "gold": "In Melanie's slipper",
+  "prediction": "In your slipper.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer says \"your slipper,\" which does not specifically match the gold answer \"Melanie's slipper,\" omitting the key named owner.",
+  "gold_processed": "In Melanie's slipper",
+  "evidence": [
+    {
+      "dia_id": "D13:6",
+      "locomo_text": "Melanie: Oliver's hilarious! He hid his bone in my slipper once! Cute, right? Almost as silly as when I got to feed a horse a carrot. ",
+      "chunk_indices": [
+        132
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "guinea_pig",
+            "value": "Oliver loves veggies, especially parsley.",
+            "field_type": "string",
+            "why_changed": "Added observation about Oliver's favorite food",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "6d5d3aa3-a1fd-4376-97a0-599eee7311f6"
+          },
+          "store_location": {
+            "version_id": "6d5d3aa3-a1fd-4376-97a0-599eee7311f6",
+            "topic": "Caroline",
+            "field": "guinea_pig",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "question_about_pets",
+            "value": "What’s the funniest thing Oliver's done?",
+            "field_type": "string",
+            "why_changed": "Recorded Caroline's question about Oliver",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "8ccf5e4b-0a08-4eab-aec5-bbbf2a2bb8c7"
+          },
+          "store_location": {
+            "version_id": "8ccf5e4b-0a08-4eab-aec5-bbbf2a2bb8c7",
+            "topic": "Caroline",
+            "field": "question_about_pets",
+            "history_position": 0,
+            "history_len": 3,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "pet_description",
+            "value": "Oliver hid his bone in my slipper.",
+            "field_type": "string",
+            "why_changed": "Added Melanie's anecdote about Oliver",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "75abc92c-1091-4dc3-9f9e-f7d4df9d90c2"
+          },
+          "store_location": {
+            "version_id": "75abc92c-1091-4dc3-9f9e-f7d4df9d90c2",
+            "topic": "Melanie",
+            "field": "pet_description",
+            "history_position": 1,
+            "history_len": 3,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "pet_description",
+            "value": "I fed a horse a carrot.",
+            "field_type": "string",
+            "why_changed": "Recorded Melanie's horse feeding story",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "316dde01-79a8-4fc3-942c-4ac08d393d7b"
+          },
+          "store_location": {
+            "version_id": "316dde01-79a8-4fc3-942c-4ac08d393d7b",
+            "topic": "Melanie",
+            "field": "pet_description",
+            "history_position": 0,
+            "history_len": 3,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "pets",
+            "value": [
+              "Oliver (guinea pig)",
+              "horse"
+            ],
+            "field_type": "list",
+            "why_changed": "Added pets mentioned by Melanie",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "d51a0643-5fc1-4150-b29d-a8ea79fc926c"
+          },
+          "store_location": {
+            "version_id": "d51a0643-5fc1-4150-b29d-a8ea79fc926c",
+            "topic": "Melanie",
+            "field": "pets",
+            "history_position": 0,
+            "history_len": 3,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "shared_image_description",
+            "value": "Photo of Oliver the guinea pig eating parsley in his cage.",
+            "field_type": "string",
+            "why_changed": "Added description of shared image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "5f5f007e-fea0-4d4c-b221-30ed8872e54c"
+          },
+          "store_location": {
+            "version_id": "5f5f007e-fea0-4d4c-b221-30ed8872e54c",
+            "topic": "Caroline",
+            "field": "shared_image_description",
+            "history_position": 6,
+            "history_len": 15,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "shared_image_description",
+            "value": "Photo of a person holding a carrot in front of a horse.",
+            "field_type": "string",
+            "why_changed": "Added description of Melanie's shared image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "9e744eb2-ecdb-4ba7-b37c-21f921ec2424"
+          },
+          "store_location": {
+            "version_id": "9e744eb2-ecdb-4ba7-b37c-21f921ec2424",
+            "topic": "Melanie",
+            "field": "shared_image_description",
+            "history_position": 5,
+            "history_len": 22,
+            "is_current": false
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_graph_snapshot",
+      "args": {},
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic(all fields)",
+    "get_topic(all fields)"
+  ]
+}

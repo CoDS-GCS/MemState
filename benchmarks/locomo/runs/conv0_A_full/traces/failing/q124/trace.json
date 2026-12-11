@@ -1,0 +1,113 @@
+{
+  "index": 124,
+  "id": "conv0_q124",
+  "category": 4,
+  "question": "What pets does Melanie have?",
+  "gold": "Two cats and a dog",
+  "prediction": "I don’t know what she had specifically on Oct 22, 2023. I know she has a guinea pig named Oliver and a horse. I also have Bailey as a cat’s name, though I’m not sure if that’s current.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer mentions a guinea pig, a horse, and an uncertain cat, but does not state two cats or a dog, so none of the gold items appear.",
+  "gold_processed": "Two cats and a dog",
+  "evidence": [
+    {
+      "dia_id": "D13:4",
+      "locomo_text": "Melanie: Yeah, it's normal to be both excited and nervous with a big decision. And thanks for asking, they're good- we got another cat named Bailey too. Here's a pic of Oliver. Can you show me one of Oscar?",
+      "chunk_indices": [
+        131
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "guinea_pig",
+            "value": "Oscar",
+            "field_type": "string",
+            "why_changed": "Added pet info from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "e6a86e5c-5a03-4c92-b2b8-8c92526a9164"
+          },
+          "store_location": {
+            "version_id": "e6a86e5c-5a03-4c92-b2b8-8c92526a9164",
+            "topic": "Caroline",
+            "field": "guinea_pig",
+            "history_position": 1,
+            "history_len": 2,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "cat",
+            "value": "Bailey",
+            "field_type": "string",
+            "why_changed": "Added pet info from conversation",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "384013cb-4ec9-4e17-aaa2-4e9bcc2cbabc"
+          },
+          "store_location": {
+            "version_id": "384013cb-4ec9-4e17-aaa2-4e9bcc2cbabc",
+            "topic": "Melanie",
+            "field": "cat",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {},
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field_history",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "pets"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "cat",
+        "with_history": true
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_field",
+      "args": {
+        "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+        "field_name": "pet_description",
+        "with_history": true
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "memory_get_field(cat)"
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "index": 11,
+  "id": "conv0_q11",
+  "category": 1,
+  "question": "Where did Caroline move from 4 years ago?",
+  "gold": "Sweden",
+  "prediction": "I don’t know. I only know she moved from her home country, but I don’t have where from.",
+  "verdict": "WRONG",
+  "judge_reasoning": "The generated answer provides no specific location and does not mention Sweden, so it includes no correct item from the gold answer.",
+  "gold_processed": "Sweden",
+  "evidence": [
+    {
+      "dia_id": "D3:13",
+      "locomo_text": "Caroline: Yeah, I'm really lucky to have them. They've been there through everything, I've known these friends for 4 years, since I moved from my home country. Their love and help have been so important especially after that tough breakup. I'm super thankful. Who supports you, Mel?",
+      "chunk_indices": [
+        24
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "friends_known_years",
+            "value": "4 years",
+            "field_type": "string",
+            "why_changed": "Added duration of friendship support",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f3094c33-ff3e-4b29-ab95-deecdf90c828"
+          },
+          "store_location": {
+            "version_id": "f3094c33-ff3e-4b29-ab95-deecdf90c828",
+            "topic": "Caroline",
+            "field": "friends_known_years",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "moved_from_home_country",
+            "value": true,
+            "field_type": "bool",
+            "why_changed": "Indicates relocation context for friendships",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "1c1e9239-264e-458b-846d-7e789454cd88"
+          },
+          "store_location": {
+            "version_id": "1c1e9239-264e-458b-846d-7e789454cd88",
+            "topic": "Caroline",
+            "field": "moved_from_home_country",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "support_after_breakup",
+            "value": "Friends provided love and help after a tough breakup",
+            "field_type": "string",
+            "why_changed": "Captured emotional support detail",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "cca7c82c-8c66-4355-af5d-4a5ce2705944"
+          },
+          "store_location": {
+            "version_id": "cca7c82c-8c66-4355-af5d-4a5ce2705944",
+            "topic": "Caroline",
+            "field": "support_after_breakup",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "motivation",
+            "value": "My husband and kids keep me motivated",
+            "field_type": "string",
+            "why_changed": "Added specific family members",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "d3dd6820-433e-4d94-92ec-c0dabed56e6e"
+          },
+          "store_location": {
+            "version_id": "d3dd6820-433e-4d94-92ec-c0dabed56e6e",
+            "topic": "Melanie",
+            "field": "motivation",
+            "history_position": 0,
+            "history_len": 2,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "shared_image_description",
+            "value": "Photo shows a man (husband) and a little girl (child) standing in front of a waterfall",
+            "field_type": "string",
+            "why_changed": "Added description of shared image",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "69dc3502-0688-4b56-a385-2613eeb3766e"
+          },
+          "store_location": {
+            "version_id": "69dc3502-0688-4b56-a385-2613eeb3766e",
+            "topic": "Melanie",
+            "field": "shared_image_description",
+            "history_position": 20,
+            "history_len": 22,
+            "is_current": false
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "family_support",
+            "value": "husband and kids",
+            "field_type": "string",
+            "why_changed": "Captured family members who support Melanie",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "9d8d4080-dfb7-4eb6-a0ae-71a6e05976c4"
+          },
+          "store_location": {
+            "version_id": "9d8d4080-dfb7-4eb6-a0ae-71a6e05976c4",
+            "topic": "Melanie",
+            "field": "family_support",
+            "history_position": 4,
+            "history_len": 5,
+            "is_current": false
+          }
+        }
+      ]
+    },
+    {
+      "dia_id": "D4:3",
+      "locomo_text": "Caroline: Thanks, Melanie! This necklace is super special to me - a gift from my grandma in my home country, Sweden. She gave it to me when I was young, and it stands for love, faith and strength. It's like a reminder of my roots and all the love and support I get from my family.",
+      "chunk_indices": [
+        31
+      ],
+      "ingest_writes_on_chunk": [
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+            "field_name": "necklace_story",
+            "value": "Caroline received a necklace from her grandma in Sweden when she was young; it symbolizes love, faith, strength, and reminds her of her roots and family support.",
+            "field_type": "string",
+            "why_changed": "Added from conversation transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f124eee7-27ed-40fc-9625-a323cb6e2ead"
+          },
+          "store_location": {
+            "version_id": "f124eee7-27ed-40fc-9625-a323cb6e2ead",
+            "topic": "Caroline",
+            "field": "necklace_story",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        },
+        {
+          "tool": "memory_append_field",
+          "args": {
+            "topic_id": "02f5c2c0-296c-4e9d-8f7c-a8fe922ba77b",
+            "field_name": "asked_about_treasured_objects",
+            "value": "Melanie asked Caroline if she has any other objects she treasures, after hearing about the necklace.",
+            "field_type": "string",
+            "why_changed": "Added from conversation transcript",
+            "provenance": "llm"
+          },
+          "result": {
+            "ok": true,
+            "version_id": "f8759d5d-d983-4e63-b30b-44a4074fc323"
+          },
+          "store_location": {
+            "version_id": "f8759d5d-d983-4e63-b30b-44a4074fc323",
+            "topic": "Melanie",
+            "field": "asked_about_treasured_objects",
+            "history_position": 0,
+            "history_len": 1,
+            "is_current": true
+          }
+        }
+      ]
+    }
+  ],
+  "answer_tool_calls": [
+    {
+      "tool": "memory_list_topics",
+      "args": {
+        "include_archived": false
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "minimal"
+      },
+      "result_ok": true
+    },
+    {
+      "tool": "memory_get_topic_schema",
+      "args": {
+        "topic_id": "512c027d-9362-4cd3-a860-e5ce606c0757",
+        "detail": "current"
+      },
+      "result_ok": true
+    }
+  ],
+  "read_evidence_field": "yes",
+  "read_evidence_how": [
+    "get_topic_schema(detail=current)"
+  ]
+}
