@@ -1,0 +1,36 @@
+{
+  "question_id": "06db6396",
+  "n_chunks": 240,
+  "cap_hits": 0,
+  "cap_ratio": 0.0,
+  "topic_count": 106,
+  "topic_count_ok": true,
+  "ingest_tool_census": {
+    "memory_append_field": 736,
+    "memory_get_topic_schema": 254,
+    "memory_list_topics": 246,
+    "memory_create_topic": 106,
+    "memory_add_relationship": 27,
+    "memory_get_field": 25,
+    "memory_update_topic": 13,
+    "memory_get_topic": 2
+  },
+  "usage_totals": {
+    "llm_calls": 1649,
+    "prompt_tokens": 23118760,
+    "completion_tokens": 307988,
+    "total_tokens": 23426748,
+    "reasoning_tokens": 177020,
+    "upstream_cost_usd": 1.80214,
+    "providers": [
+      "AkashML",
+      "Amazon Bedrock",
+      "BaseTen",
+      "CoreWeave",
+      "Crusoe",
+      "Parasail",
+      "PrimeIntellect",
+      "SambaNova"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+[retry] 06db6396 ingest chunk 20 attempt 1/6 after HTTPException: 502: Groq: Upstream error from Parasail: unexpected tokens remaining in message header: Some("to=functions.memory_get_topic_schema") (code 5; sleeping 3.9s
+{'qid': '06db6396', 'ok': True, 'cap_ratio': 0.0, 'n_chunks': 240, 'pred_empty': False, 'seconds': 3376.2}
