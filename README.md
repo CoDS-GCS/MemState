@@ -2,7 +2,7 @@
 
 # MemState
 
-### Long-term topic-graph memory for AI agents (It is Proof-of-Concept, NOT Full Implementation)
+### Long-term topic-graph memory for AI agents (research prototype)
 
 Backed by embedded [Kuzu](https://kuzudb.com/), with a FastAPI ingest/query layer,<br/>
 LLM chat (Ollama and Groq), and a D3 graph explorer UI.
@@ -13,7 +13,7 @@ LLM chat (Ollama and Groq), and a D3 graph explorer UI.
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED)](https://www.docker.com/)
 [![Docs](https://img.shields.io/badge/Docs-online-2E7D32)](https://cods-gcs.github.io/MemState/)
 
-[**Documentation**](https://cods-gcs.github.io/MemState/) &nbsp;&nbsp;|&nbsp;&nbsp; [**Quick Start**](#quick-start) &nbsp;&nbsp;|&nbsp;&nbsp; [**Demo Video**](https://www.youtube.com/watch?v=XPLHPOdUy-g)
+[**Paper**](https://arxiv.org/abs/2605.26252) &nbsp;&nbsp;|&nbsp;&nbsp; [**Documentation**](https://cods-gcs.github.io/MemState/) &nbsp;&nbsp;|&nbsp;&nbsp; [**Quick Start**](#quick-start) &nbsp;&nbsp;|&nbsp;&nbsp; [**Demo Video**](https://www.youtube.com/watch?v=XPLHPOdUy-g)
 
 </div>
 
@@ -37,8 +37,13 @@ LLM chat (Ollama and Groq), and a D3 graph explorer UI.
 - [Documentation](#documentation)
 - [Project Layout](#project-layout)
 - [About](#about)
+- [Citation](#citation)
 
 ## Overview
+
+**Paper:** [Is Agent Memory a Database? Rethinking Data Foundations for Long-Term AI Agent Memory](https://arxiv.org/abs/2605.26252), arXiv 2026.
+
+**Main idea:** The correctness of agent memory depends on how its state evolves, not on individual records. The paper defines this as Governed Evolving Memory (GEM), with four operators (ingestion, revision, forgetting and retrieval) and six correctness conditions. MemState is the prototype that shows GEM is feasible on a property graph.
 
 MemState gives AI agents a persistent, structured memory. Observations are stored as a versioned topic graph and retrieved through a small API, so agents can accumulate knowledge over time instead of relying on a fixed context window.
 
