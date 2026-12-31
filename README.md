@@ -120,6 +120,10 @@ MemState is a reference implementation of **Governed Evolving Memory (GEM)**, th
 }
 ```
 
+## License
+
+Copyright 2026 Concordia Data Systems (CoDS) Lab, Concordia University, and the authors. Licensed under the [Apache License 2.0](LICENSE).
+
 <div align="center">
 <sub>Developed at the <a href="https://cods.encs.concordia.ca/">CoDS Lab</a>, Concordia University.</sub>
 </div>
